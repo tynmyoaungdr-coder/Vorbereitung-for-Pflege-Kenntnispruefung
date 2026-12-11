@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Preparation for Kenntnisprüfung</title>
+    <!-- PWA Manifest & Mobile Web App Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d9488">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kenntnisprüfung">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #e2e8f0;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbar for clean mobile appearance */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        /* 3D Flashcard Flip */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center bg-slate-200 text-slate-900">
+
+    <!-- Mobile App Shell Container -->
+    <div class="w-full max-w-md min-h-screen bg-slate-50 shadow-2xl flex flex-col relative overflow-x-hidden border-x border-slate-200/80">
+
+        <!-- Top App Header (Matches Wireframe Sketch) -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3.5">
+            <div class="flex items-center gap-3">
+                <!-- Back Button (Visible in sub-views) -->
+                <button id="back-btn" onclick="goHome()" class="hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 flex items-center justify-center text-slate-700 transition-all shrink-0" aria-label="Zurück">
+                    <i class="ph-bold ph-arrow-left text-lg"></i>
+                </button>
+
+                <!-- Medical Candidate Icon Badge (Matches Sketch Top-Left Icon) -->
+                <div id="header-avatar" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                    <i class="ph-fill ph-stethoscope text-2xl"></i>
+                </div>
+
+                <!-- Header Title & Subtitle -->
+                <div class="min-w-0 flex-1">
+                    <h1 id="header-title" class="text-[15px] sm:text-base font-extrabold text-slate-900 leading-tight tracking-tight truncate">
+                        Exam Preparation for Kenntnisprüfung
+                    </h1>
+                    <p id="header-subtitle" class="text-[11px] font-semibold text-teal-700 truncate mt-0.5">
+                        Pflegefachfrau / Pflegefachmann (PflBG)
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Toast Notification for Clipboard / Feedback -->
+        <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transition-all">
+            <i class="ph-fill ph-check-circle text-emerald-400 text-base"></i>
+            <span id="toast-msg">Kopiert!</span>
+        </div>
+
+        <!-- Main Scrollable Viewport -->
+        <main class="flex-1 px-4 pt-4 pb-24">
+
+            <!-- HOME DASHBOARD VIEW (Matches Wireframe Sketch Grid) -->
+            <section id="home-view" class="space-y-4">
+
+                <!-- PWA Install App Banner (Automatically appears on supported mobile browsers) -->
+                <div id="pwa-install-banner" class="hidden bg-slate-900 text-white rounded-2xl p-3 shadow-md flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0">
+                            <i class="ph-bold ph-device-mobile text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-extrabold truncate">Als App installieren</p>
+                            <p class="text-[10px] text-slate-300 truncate">Offline nutzen & direkt vom Startbildschirm öffnen</p>
+                        </div>
+                    </div>
+                    <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="shrink-0 bg-teal-500 hover:bg-teal-400 active:scale-95 text-slate-950 font-extrabold text-[11px] px-3 py-1.5 rounded-xl transition-all">
+                        Installieren
+                    </button>
+                </div>
+
+                <!-- Welcome / Progress Strip -->
+                <div class="bg-gradient-to-r from-teal-700 to-emerald-700 text-white rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-md">Anerkennungsprüfung</span>
+                        <p class="text-xs font-bold mt-1.5 leading-snug">Strukturierte Prüfungsvorbereitung für Theorie, Praxis & Mündliche</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ph-fill ph-graduation-cap text-xl"></i>
+                    </div>
+                </div>
+
+                <!-- ROW 1: 3-Column Grid (Theory Clinical Topics | Praktische Prüfung | Mündliche Prüfung) -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button onclick="openModule('theory')" class="bg-white hover:bg-teal-50/40 active:scale-[0.98] transition-all rounded-2xl border border-slate-200/90 shadow-sm p-3 flex flex-col items-center justify-center text-center min-h-[118px] group">
+                        <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 group-hover:bg-teal-600 group-hover:text-white transition-colors flex items-center justify-center mb-2">
+                            <i class="ph-duotone ph-heartbeat text-2xl"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-900 leading-tight">Theory Clinical Topics</span>
+                        <span class="text-[9px] font-semibold text-slate-400 mt-1">8 Systeme + Emergency</span>
+                    </button>
+
+                    <button onclick="openModule('praktisch')" class="bg-white hover:bg-blue-50/40 active:scale-[0.98] transition-all rounded-2xl border border-slate-200/90 shadow-sm p-3 flex flex-col items-center justify-center text-center min-h-[118px] group">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 group-hover:bg-blue-600 group-hover:text-white transition-colors flex items-center justify-center mb-2">
+                            <i class="ph-duotone ph-first-aid-kit text-2xl"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-900 leading-tight">Praktische Prüfung</span>
+                        <span class="text-[9px] font-semibold text-slate-400 mt-1">Ablauf & Kriterien</span>
+                    </button>
+
+                    <button onclick="openModule('muendlich')" class="bg-white hover:bg-indigo-50/40 active:scale-[0.98] transition-all rounded-2xl border border-slate-200/90 shadow-sm p-3 flex flex-col items-center justify-center text-center min-h-[118px] group">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white transition-colors flex items-center justify-center mb-2">
+                            <i class="ph-duotone ph-chats-circle text-2xl"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-900 leading-tight">Mündliche Prüfung</span>
+                        <span class="text-[9px] font-semibold text-slate-400 mt-1">Fachgespräch</span>
+                    </button>
+                </div>
+
+                <!-- ROW 2: 3-Column Grid (Fallbeispiele | Redemittel | Flash Cards) -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button onclick="openModule('fallbeispiele')" class="bg-white hover:bg-amber-50/40 active:scale-[0.98] transition-all rounded-2xl border border-slate-200/90 shadow-sm p-3 flex flex-col items-center justify-center text-center min-h-[118px] group">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 group-hover:bg-amber-600 group-hover:text-white transition-colors flex items-center justify-center mb-2">
+                            <i class="ph-duotone ph-clipboard-text text-2xl"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-900 leading-tight">Fallbeispiele</span>
+                        <span class="text-[9px] font-semibold text-slate-400 mt-1">12 Fälle M/A</span>
+                    </button>
+
+                    <button onclick="openModule('redemittel')" class="bg-white hover:bg-emerald-50/40 active:scale-[0.98] transition-all rounded-2xl border border-slate-200/90 shadow-sm p-3 flex flex-col items-center justify-center text-center min-h-[118px] group">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition-colors flex items-center justify-center mb-2">
+                            <i class="ph-duotone ph-chat-centered-text text-2xl"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-900 leading-tight">Redemittel</span>
+                        <span class="text-[9px] font-semibold text-slate-400 mt-1">Prüfungssätze</span>
+                    </button>
+
+                    <button onclick="openModule('flashcards')" class="bg-white hover:bg-purple-50/40 active:scale-[0.98] transition-all rounded-2xl border border-slate-200/90 shadow-sm p-3 flex flex-col items-center justify-center text-center min-h-[118px] group">
+                        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 group-hover:bg-purple-600 group-hover:text-white transition-colors flex items-center justify-center mb-2">
+                            <i class="ph-duotone ph-cards text-2xl"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-900 leading-tight">Flash Cards</span>
+                        <span class="text-[9px] font-semibold text-slate-400 mt-1">10 Lernkarten</span>
+                    </button>
+                </div>
+
+                <!-- ROW 3: Bottom Row (Tipps | Books & References + Pflege Care) -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="openModule('tipps')" class="bg-white hover:bg-rose-50/40 active:scale-[0.98] transition-all rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-col items-center justify-center text-center min-h-[112px] group">
+                        <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-700 group-hover:bg-rose-600 group-hover:text-white transition-colors flex items-center justify-center mb-2">
+                            <i class="ph-duotone ph-lightbulb text-2xl"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-900 leading-tight">Tipps</span>
+                        <span class="text-[10px] font-semibold text-slate-400 mt-1">Prüfungsstrategie</span>
+                    </button>
+
+                    <button onclick="openModule('books')" class="bg-white hover:bg-cyan-50/40 active:scale-[0.98] transition-all rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-col items-center justify-center text-center min-h-[112px] group">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-700 group-hover:bg-cyan-600 group-hover:text-white transition-colors flex items-center justify-center mb-2">
+                            <i class="ph-duotone ph-books text-2xl"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-900 leading-tight">Books & References</span>
+                        <span class="text-[10px] font-semibold text-slate-400 mt-1">Lehrbücher & Leitlinien</span>
+                    </button>
+                </div>
+
+                <!-- Pflege Care Full-Width Clinical Skills Card -->
+                <button onclick="openModule('pflegecare')" class="w-full bg-white hover:bg-teal-50/50 active:scale-[0.99] transition-all rounded-2xl border-2 border-teal-200 shadow-sm p-3.5 flex items-center justify-between gap-3 text-left group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                            <i class="ph-fill ph-hand-heart text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-extrabold text-slate-900">Pflege Care & Prophylaxen</span>
+                                <span class="text-[9px] font-extrabold uppercase bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded">DNQP</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                                Prophylaxen, Grundpflege, Vitalzeichen, Injektionen, Katheter & Wundversorgung
+                            </p>
+                        </div>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-teal-700 text-lg shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
+                </button>
+
+                <!-- NEW MODULE: Pflege-Konzepte & Wichtige Akronyme -->
+                <button onclick="openModule('akronyme')" class="w-full bg-white hover:bg-indigo-50/50 active:scale-[0.99] transition-all rounded-2xl border-2 border-indigo-200 shadow-sm p-3.5 flex items-center justify-between gap-3 text-left group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                            <i class="ph-fill ph-list-numbers text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-extrabold text-slate-900">Pflegeprozess & Akronyme</span>
+                                <span class="text-[9px] font-extrabold uppercase bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded">PflBG § 4</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                                6-Schritte-Pflegeprozess, 13 ABEDL, PESR, SMART, ISBAR, ABCDE, SAMPLER & 6-R
+                            </p>
+                        </div>
+                    </div>
+                    <i class="ph-bold ph-caret-right text-indigo-700 text-lg shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
+                </button>
+
+            </section>
+
+            <!-- DYNAMIC SUB-MODULE VIEW -->
+            <section id="module-view" class="hidden space-y-3"></section>
+
+        </main>
+
+        <!-- Bottom Quick Navigation Bar -->
+        <nav class="fixed bottom-0 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 flex items-center justify-around z-30">
+            <button onclick="goHome()" class="flex flex-col items-center justify-center px-3 py-1 rounded-xl text-teal-700 hover:bg-teal-50 transition-colors">
+                <i class="ph-fill ph-squares-four text-xl"></i>
+                <span class="text-[10px] font-bold mt-0.5">Übersicht</span>
+            </button>
+            <button onclick="openModule('theory')" class="flex flex-col items-center justify-center px-3 py-1 rounded-xl text-slate-600 hover:text-teal-700 hover:bg-slate-50 transition-colors">
+                <i class="ph-bold ph-heartbeat text-xl"></i>
+                <span class="text-[10px] font-bold mt-0.5">Theorie</span>
+            </button>
+            <button onclick="openModule('pflegecare')" class="flex flex-col items-center justify-center px-3 py-1 rounded-xl text-slate-600 hover:text-teal-700 hover:bg-slate-50 transition-colors">
+                <i class="ph-bold ph-hand-heart text-xl"></i>
+                <span class="text-[10px] font-bold mt-0.5">Pflege Care</span>
+            </button>
+            <button onclick="openModule('fallbeispiele')" class="flex flex-col items-center justify-center px-3 py-1 rounded-xl text-slate-600 hover:text-teal-700 hover:bg-slate-50 transition-colors">
+                <i class="ph-bold ph-clipboard-text text-xl"></i>
+                <span class="text-[10px] font-bold mt-0.5">Fälle</span>
+            </button>
+            <button onclick="openModule('flashcards')" class="flex flex-col items-center justify-center px-3 py-1 rounded-xl text-slate-600 hover:text-teal-700 hover:bg-slate-50 transition-colors">
+                <i class="ph-bold ph-cards text-xl"></i>
+                <span class="text-[10px] font-bold mt-0.5">Karten</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        // Navigation & UI State
+        let currentModule = null;
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+        let selectedSystemId = null;
+        let selectedTopicId = null;
+        let selectedPflegeCategoryId = null;
+        let selectedPflegeItemId = null;
+        let selectedFallFilter = 'ALL';
+        let selectedRedemittelFilter = 'ALL';
+        let selectedAkronymFilter = 'ALL';
+        let selectedTippsFilter = 'ALL';
+
+        // =========================================================================
+        // 1. THEORY CLINICAL TOPICS DATA (8 Organ Systems + Emergency, 9 Subtopics)
+        // =========================================================================
+        const clinicalSystemsData = [
+            {
+                id: "cvs",
+                name: "Cardiovascular System",
+                icon: "ph-heartbeat",
+                color: "text-rose-600 bg-rose-50",
+                topics: [
+                    {
+                        id: "herzinsuffizienz",
+                        title: "Herzinsuffizienz (Links-, Rechts- & Globalherzinsuffizienz)",
+                        subtopics: {
+                            definition: "Unfähigkeit des Herzens, die vom Organismus benötigte Blutmenge (Herzzeitvolumen) bei normalem enddiastolischem Ventrikeldruck zu fördern.",
+                            formen_ursachen: "• **Linksherzinsuffizienz:** Rückstau in den Lungenkreislauf (KHK, Myokardinfarkt, arterielle Hypertonie, Aortenklappenstenose).\n• **Rechtsherzinsuffizienz:** Rückstau in den Körperkreislauf (Folge der Linksherzinsuffizienz, COPD/Cor pulmonale, Lungenembolie).\n• **Globalherzinsuffizienz:** Kombination beider Formen.\n• **NYHA-Stadien I–IV:** I (beschwerdefrei), II (Beschwerden bei starker Belastung), III (bei leichter Belastung), IV (Ruhedyspnoe).",
+                            symptome: "• **Linksherz:** Belastungs-/Ruhedyspnoe, Orthopnoe, Rasselgeräusche, Lungenödem (schaumiges Sputum), Zyanose.\n• **Rechtsherz:** Beinödeme (eindrückbar), Halsvenenstauung, Gewichtszunahme, Nykturie, Stauungsgastritis, Aszites.\n• **Allgemein:** Leistungsminderung, Tachykardie.",
+                            risikofaktoren: "Arterielle Hypertonie, KHK, Diabetes mellitus, Adipositas, Nikotin- und Alkoholabusus, Klappenvitien.",
+                            diagnostik: "Anamnese (NYHA), Echokardiografie (LVEF), EKG, Röntgen-Thorax (Kardiomegalie, Stauung), Labor (BNP / NT-proBNP, Elektrolyte, Kreatinin).",
+                            therapie: "• **Medikamentös (Fantastic Four):** ACE-Hemmer/ARNI, Betablocker, MRA (Spironolacton), SGLT2-Hemmer (Dapagliflozin) + Schleifendiuretika (Torasemid/Furosemid).\n• **Kausal:** Revaskularisation (PCI), Klappenersatz.",
+                            pflegemaßnahmen: "• **Lagerung:** Oberkörperhochlagerung / Herzbettlagerung bei Dyspnoe.\n• **Bilanzierung:** Tägliche Gewichtskontrolle morgens nüchtern (Alarm bei > 1 kg/Tag oder > 2 kg/3 Tage), Flüssigkeitsbilanz.\n• **Haut & Prophylaxen:** Ödemkontrolle, Hautpflege, Thrombose- und Pneumonieprophylaxe.\n• **Medikation:** Puls-/RR-Kontrolle vor Betablocker/ACE-Hemmer, Kaliumkontrolle unter Diuretika.",
+                            präv: "Konsequente RR-Einstellung, salzarme Kost (< 6 g/Tag), moderate Bewegung, Impfschutz (Influenza, Pneumokokken), Nikotinverzicht.",
+                            merksatz: "Morgens nüchtern wiegen! Plötzliche Gewichtszunahme = Wassereinlagerung (Dekompensation). Quellennachweis: Pflege Heute, NVL Chronische Herzinsuffizienz."
+                        }
+                    },
+                    {
+                        id: "mi_khk",
+                        title: "Koronare Herzkrankheit (KHK) & Akuter Myokardinfarkt (ACS)",
+                        subtopics: {
+                            definition: "Manifestation der Atherosklerose an den Herzkranzgefäßen mit Missverhältnis zwischen O₂-Angebot und O₂-Bedarf. Beim Myokardinfarkt kommt es zum akuten Koronarverschluss mit Myokardnekrose.",
+                            formen_ursachen: "• **Stabile Angina Pectoris:** Reversibel, belastungsabhängig, bessert sich in Ruhe oder nach Nitro-Gabe.\n• **Akutes Koronarsyndrom (ACS):** Instabile Angina Pectoris, NSTEMI (ohne ST-Hebung) und STEMI (transmuraler Infarkt mit ST-Hebung).",
+                            symptome: "• Vernichtender retrosternaler Brustschmerz (> 20 Min.), Ausstrahlung in linken Arm, Hals, Unterkiefer oder Oberbauch.\n• Todesangst, Kaltschweißigkeit, Blässe, Dyspnoe, Übelkeit (v. a. bei Frauen/Diabetikern atypisch!).\n• Keine Besserung auf Nitrospray!",
+                            risikofaktoren: "Rauchen, arterielle Hypertonie, Hypercholesterinämie (LDL), Diabetes mellitus, Adipositas, Bewegungsmangel, familiäre Disposition.",
+                            diagnostik: "12-Kanal-EKG innerhalb von 10 Min. (ST-Hebungen), Herzenzyme (Troponin T/I, CK-MB), Echokardiografie, Koronarangiografie (Herzkatheter).",
+                            therapie: "• **Notfall (MONA-Schema nach Anordnung):** Morphin (Analgesie), O₂ (nur bei SpO₂ < 90 %), Nitroglycerin (Kontraindikation: RR syst. < 90 mmHg!), ASS + Heparin.\n• **Reperfusion:** Sofortige PCI (PTCA + Stent) beim STEMI (< 90–120 Min.).",
+                            pflegemaßnahmen: "• Sofortige Arztinformation (ISBAR), Patient nicht alleine lassen, absolute Bettruhe!\n• Oberkörperhochlagerung (30–45°), enge Kleidung öffnen, Beruhigung.\n• Engmaschiges Monitoring (EKG, RR, Puls, SpO₂), Notfallwagen bereitstellen (Kammerflimmern-Gefahr!).\n• Post-PCI: Druckverband/TR-Band kontrollieren (Nachblutung, pDMS!).",
+                            präv: "Sekundärprävention: ASS 100 mg + P2Y12-Hemmer (DAPT), Statine, Betablocker, Rauchstopp, Herzsportgruppe.",
+                            merksatz: "‚Time is Muscle!‘ Beim Verdacht auf Herzinfarkt: Sofort 12-Kanal-EKG, Arzt rufen, Monitoring und niemals Nitro bei Hypotonie (RR < 90 mmHg) geben! (Quelle: ESC/AWMF-Leitlinie ACS)."
+                        }
+                    },
+                    {
+                        id: "tvt_le",
+                        title: "Tiefe Beinvenenthrombose (TVT) & Lungenembolie (LE)",
+                        subtopics: {
+                            definition: "TVT: Partieller oder vollständiger Verschluss einer tiefen Bein- oder Beckenvene durch einen Thrombus. LE: Verschleppung des Thrombus in die Lungenstrombahn.",
+                            formen_ursachen: "• **Virchow-Trias:** 1. Gefäßwandschaden (OP, Trauma), 2. Verlangsamter Blutfluss (Immobilität, Herzinsuffizienz), 3. Erhöhte Gerinnungsneigung (Exsikkose, Tumoren, Schwangerschaft).",
+                            symptome: "• **TVT:** Einseitige Beinschwellung, Spannungsgefühl, Schmerzen (Meyer-/Payr-/Homans-Zeichen), Überwärmung, livide Verfärbung.\n• **Lungenembolie:** Plötzliche Dyspnoe, Tachypnoe, Tachykardie, atemabhängiger Thoraxschmerz, Husten/Hämoptysen, Schockzeichen.",
+                            risikofaktoren: "Immobilität, Operationen (v. a. Hüft-/Knie-TEP), Krebserkrankungen, Exsikkose, Adipositas, Ovulationshemmer + Nikotin.",
+                            diagnostik: "Wells-Score, D-Dimere (Ausschluss bei niedrigem Risiko), Kompressionssonografie der Beinvenen; bei LE: Angio-CT Thorax, BGA, EKG.",
+                            therapie: "• **Antikoagulation:** Sofortige Gabe von niedermolekularem Heparin (NMH) therapeutisch oder DOAK (Apixaban, Rivaroxaban).\n• **Kompression:** Medizinische Kompressionsstrümpfe (MKS) / Wickeln nach Pütter.\n• **LE-Notfall:** O₂-Gabe, Schocktherapie, ggf. Lysetherapie.",
+                            pflegemaßnahmen: "• **Bei akuter LE-Gefahr:** Bettruhe bis zur therapeutischen Antikoagulation (nach Arztanordnung!), Oberkörper hoch bei LE.\n• **Mobilisation:** Nach Beginn der Antikoagulation und Kompression rasche Mobilisation!\n• **Beobachtung:** Beinumfang messen, Hautinspektion unter MKS, Blutungszeichen unter Antikoagulation beobachten.",
+                            präv: "Thromboseprophylaxe (AWMF): Frühmobilisation, Venenpumpe (Fußwippe), Ausreichend Flüssigkeit, MTPS + NMH (s.c.) nach Anordnung.",
+                            merksatz: "Bei Verdacht auf TVT Bein NICHT massieren und NICHT ausstreichen (Emboliegefahr!). Quelle: AWMF S2k-Leitlinie Venenthrombose & Lungenembolie."
+                        }
+                    },
+                    {
+                        id: "pavk",
+                        title: "Periphere Arterielle Verschlusskrankheit (pAVK)",
+                        subtopics: {
+                            definition: "Chronische Einengung (Stenose) oder Verschluss der extremitätenversorgenden Arterien (meist Becken-/Beinarterien) durch Atherosklerose.",
+                            formen_ursachen: "• **Stadien nach Fontaine:**\n  - Stadium I: Beschwerdefrei (Zufallsbefund)\n  - Stadium IIa/IIb: Claudicatio intermittens (‚Schaufensterkrankheit‘, Gehstrecke > 200 m vs. < 200 m)\n  - Stadium III: Ruheschmerz (v. a. nachts im Liegen)\n  - Stadium IV: Nekrose, Gangrän, Ulcus cruris arteriosum.",
+                            symptome: "Belastungsabhängige Wadenschmerzen, blasse/kühle Haut, fehlende Fußpulse (A. dorsalis pedis / A. tibialis posterior), Haarverlust am Unterschenkel, akrale Nekrosen.",
+                            risikofaktoren: "Nikotinabusus (Hauptrisikofaktor!), Diabetes mellitus, arterielle Hypertonie, Hyperlipidämie.",
+                            diagnostik: "Pulspalpation, Knöchel-Arm-Index (ABI < 0,9 pathologisch), Farbduplexsonografie, MR-/CT-Angiografie.",
+                            therapie: "• **Stadium I–II:** Gehtraining, Risikofaktoren-Stopp, Thrombozytenaggregationshemmer (ASS / Clopidogrel) + Statin.\n• **Stadium III–IV:** Revaskularisation (PTA/Stent, Bypass-OP), Schmerztherapie, ggf. Amputation.",
+                            pflegemaßnahmen: "• **Lagerung:** Beine TIEFLAGERN (Schwerkraft verbessert Durchblutung! Niemals hochlagern!).\n• **Haut- & Fußpflege:** Druckentlastung (Fersen freilagern!), keine Wärmflaschen (Verbrennungsgefahr durch Sensibilitätsstörung!), keine engen Schuhe.\n• **Beobachtung:** 6-P-Regel (akuter Verschluss: Pain, Paleness, Paresthesia, Pulselessness, Paralysis, Prostration).",
+                            präv: "Absoluter Rauchstopp, tägliches Gehtraining (bis zur Schmerzgrenze), Fußinspektion.",
+                            merksatz: "Arteriell = Beine TIEF lagern (Durchblutung fördern) | Venös = Beine HOCH lagern (Rückfluss fördern)! Quelle: Pflege Heute."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "resp",
+                name: "Respiratory System",
+                icon: "ph-wind",
+                color: "text-sky-600 bg-sky-50",
+                topics: [
+                    {
+                        id: "copd",
+                        title: "Chronisch obstruktive Lungenerkrankung (COPD) & Exazerbation",
+                        subtopics: {
+                            definition: "Fortschreitende, nicht vollständig reversible Atemwegsobstruktion durch chronische Bronchitis und Lungenemphysem.",
+                            formen_ursachen: "• **Ursachen:** Zu 80–90 % langjähriges Zigarettenrauchen, Luftschadstoffe, Alpha-1-Antitrypsin-Mangel.\n• **AECOPD:** Akute Exazerbation (plötzliche Verschlechterung meist durch virale/bakterielle Atemwegsinfekte).",
+                            symptome: "• **AHA-Symptome:** Auswurf, Husten (morgendlich), Atemnot (Belastungs-, später Ruhedyspnoe).\n• Verlängertes Exspirium, Giemen/Brummen, Fassthorax, Zyanose, Einsatz der Atemhilfsmuskulatur.",
+                            risikofaktoren: "Aktives/passives Rauchen, Feinstaub, rezidivierende Atemwegsinfekte.",
+                            diagnostik: "Lungenfunktion (Spirometrie: FEV1/FVC < 70 % nach Bronchodilatation), BGA (Hyperkapnie/Hypoxämie), Röntgen-Thorax.",
+                            therapie: "• **Stufentherapie:** Inhalative Bronchodilatatoren (SABA/LABA, SAMA/LAMA), inhalative Kortikosteroide (ICS) bei häufigen Exazerbationen.\n• **AECOPD:** Systemische Kortikosteroide, Antibiotika bei eitrigem Sputum, kontrollierte O₂-Gabe (Ziel-SpO₂: 88–92 %!).",
+                            pflegemaßnahmen: "• **Atemerleichternde Positionen:** Kutschersitz, Torwarthaltung, Oberkörperhochlagerung.\n• **Atemtechniken:** Dosierte Lippenbremse anleiten (verhindert Bronchialkollaps!).\n• **O₂-Gabe:** Niedrig dosiert (1–2 L/Min.) unter BGA-/SpO₂-Kontrolle (Gefahr der CO₂-Narkose!).\n• **Inhalation:** Korrekte Inhalationstechnik schulen (nach ICS Mund ausspülen -> Soorprophylaxe!).",
+                            präv: "Rauchstopp, Schutzimpfungen (Influenza, Pneumokokken, RSV, COVID-19), Lungensport, ausreichende Trinkmenge.",
+                            merksatz: "Bei COPD-Patienten Ziel-SpO₂ 88–92 %! Zu viel Sauerstoff kann den Atemantrieb hemmen (CO₂-Narkose). Quelle: NVL COPD."
+                        }
+                    },
+                    {
+                        id: "pneumonie",
+                        title: "Pneumonie (CAP, HAP & Aspirationspneumonie)",
+                        subtopics: {
+                            definition: "Akute oder chronische Entzündung des Lungenparenchyms (Alveolen und Interstitium).",
+                            formen_ursachen: "• **CAP (ambulant erworben):** Meist Pneumokokken, Haemophilus influenzae, Viren.\n• **HAP (nosokomial, > 48 h nach Aufnahme):** Pseudomonas, Staphylokokken, MRGN.\n• **Aspirationspneumonie:** Durch Einatmen von Speichel, Nahrung oder Magensaft (v. a. bei Dysphagie).",
+                            symptome: "• **Typisch:** Plötzliches hohes Fieber, Schüttelfrost, produktiver Husten (eitrig/rostbraun), Tachypnoe, Dyspnoe, atemabhängige Thoraxschmerzen.\n• **Atypisch / im Alter:** Oft nur Verwirrtheit (Delir!), Schwäche, Exsikkose ohne hohes Fieber.",
+                            risikofaktoren: "Immobilität, Schonatmung (postoperativ!), Dysphagie, Bewusstseinsstörungen, Beatmung, Immunsuppression, hohes Alter.",
+                            diagnostik: "Auskultation (feinblasige Rasselgeräusche), Röntgen-Thorax (Infiltrat), Labor (CRP, Leukozytose, PCT), Blutkulturen, Sputumdiagnostik.",
+                            therapie: "Kalkulierte Antibiotikatherapie (z. B. Amoxicillin/Clavulansäure), Antipyretika, Sekretolytika, O₂-Gabe bei Hypoxämie, Flüssigkeitszufuhr.",
+                            pflegemaßnahmen: "• **Pneumonieprophylaxe:** Frühmobilisation, Atemtrainer (Voldyne), Kontaktatmung, VATI-Lagerungen, Sekretolyse (Inhalation, Abklopfen/Vibration nur wenn nicht kontraindiziert).\n• **Vitalzeichen:** Atemfrequenz, SpO₂, Temperatur, Puls, Bewusstsein engmaschig überwachen.\n• **Mundpflege & Aspiration:** Aufrechtes Sitzen (90°) beim Essen.",
+                            präv: "Frühmobilisation nach OP, konsequente Schmerztherapie (gegen Schonatmung), Aspirationsprophylaxe, Impfungen.",
+                            merksatz: "Bei älteren Patienten ist akute Verwirrtheit (Delir) oft das erste Zeichen einer Pneumonie! Quelle: Pflege Heute / AWMF."
+                        }
+                    },
+                    {
+                        id: "asthma",
+                        title: "Asthma bronchiale & Status asthmaticus",
+                        subtopics: {
+                            definition: "Chronisch-entzündliche Erkrankung der Atemwege mit bronchialer Hyperreagibilität und anfallsartiger, reversibler Atemwegsobstruktion.",
+                            formen_ursachen: "• **Allergisches (extrinsisches) Asthma:** IgE-vermittelt (Pollen, Hausstaubmilben, Tierhaare).\n• **Nicht-allergisches (intrinsisches) Asthma:** Infekte, kalte Luft, Anstrengung, NSAR.\n• **Status asthmaticus:** Schwerer, lebensbedrohlicher Asthmaanfall > 24 h, der auf Standardmedikation nicht anspricht.",
+                            symptome: "Anfallsartige Dyspnoe (v. a. nachts/frühmorgens), exspiratorischer Stridor (Giemen), zäher glasiger Auswurf, Tachykardie, Angst. Warnzeichen: ‚Silent Chest‘!",
+                            risikofaktoren: "Atopische Veranlagung (Neurodermitis, Heuschnupfen), Allergenexposition, Tabakrauch.",
+                            diagnostik: "Spirometrie mit Bronchospasmolysetest (Reversibilität!), Peak-Flow-Messung, Allergiediagnostik (Prick-Test), BGA.",
+                            therapie: "• **Reliever (Bedarf):** SABA (Salbutamol) inhalativ.\n• **Controller (Dauertherapie):** ICS (Budesonid) + LABA (Formoterol).\n• **Anfall:** Oberkörper hoch, O₂, SABA + Ipratropiumbromid, Prednisolon i.v.",
+                            pflegemaßnahmen: "Ruhe ausstrahlen, Patient nicht alleine lassen, Kutschersitz, Lippenbremse anleiten, Fenster öffnen, Peak-Flow-Tagebuch und Inhalationstechnik schulen.",
+                            präv: "Allergenkarenz, Rauchverzicht, regelmäßige Peak-Flow-Selbstkontrolle, Notfallplan.",
+                            merksatz: "Nach jeder Inhalation von Kortisonspray (ICS) Mund ausspülen oder etwas essen – sonst droht Mundsoor! Quelle: NVL Asthma."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "neuro",
+                name: "Nervous System",
+                icon: "ph-brain",
+                color: "text-purple-600 bg-purple-50",
+                topics: [
+                    {
+                        id: "apoplex",
+                        title: "Schlaganfall (Apoplex / Hirninfarkt & Hirnblutung) & TIA",
+                        subtopics: {
+                            definition: "Plötzlich auftretende zerebrale Durchblutungsstörung mit neurologischen Ausfällen. TIA: Vollständige Rückbildung der Symptome innerhalb von 24 Stunden (meist < 1 h).",
+                            formen_ursachen: "• **Ischämischer Hirninfarkt (ca. 80–85 %):** Gefäßverschluss durch Thrombus/Embolie (z. B. Vorhofflimmern, Karotisstenose).\n• **Hämorrhagischer Infarkt / Hirnblutung (ca. 15–20 %):** Gefäßruptur (Hypertonie, Aneurysma).",
+                            symptome: "• **BE-FAST:** Balance (Schwindel/Ataxie), Eyes (Sehstörung/Hemianopsie), Face (Fazialisparese), Arms (Hemiparese), Speech (Aphasie/Dysarthrie), Time!\n• Außerdem: Dysphagie (Schluckstörung!), Neglect, Inkontinenz.",
+                            risikofaktoren: "Arterielle Hypertonie (wichtigster Faktor!), Vorhofflimmern, Diabetes mellitus, Rauchen, Hyperlipidämie.",
+                            diagnostik: "Sofortiges CCT (Ausschluss einer Blutung vor Lyse!), CT-Angiografie, EKG, Duplexsonografie der Hirnarterien, Dysphagie-Screening.",
+                            therapie: "• **Ischämischer Infarkt:** Systemische Thrombolyse (rt-PA innerhalb von 4,5 Stunden) und/oder mechanische Thrombektomie auf der Stroke Unit.\n• **Hirnblutung:** RR-Senkung, ggf. neurochirurgische Entlastung.",
+                            pflegemaßnahmen: "• **Aspirationsprophylaxe:** Nüchtern lassen bis zum bestandenen Schlucktest! Aufrechtes Sitzen (90°) beim Essen.\n• **Bobath-Konzept:** Lagerung auf der betroffenen und nicht-betroffenen Seite, Stimulation über die betroffene Seite (Nachttisch/Ansprache auf betroffener Seite, außer bei schwerem Neglect zu Beginn), niemals am paretischen Arm ziehen (Schulterluxation!).\n• **Monitoring:** Vitalzeichen, Neurologie, BZ und Temperatur engmaschig (Fieber schädigt Penumbra!).",
+                            präv: "Antikoagulation bei Vorhofflimmern, Blutdruckeinstellung, ASS/Clopidogrel, Statine, Rauchstopp.",
+                            merksatz: "‚Time is Brain!‘ Vor jedem Schluck Wasser nach Schlaganfall: Dysphagie-Screening abwarten! Niemals am gelähmten Arm ziehen! Quelle: DGN-Leitlinie Schlaganfall."
+                        }
+                    },
+                    {
+                        id: "demenz_delir",
+                        title: "Demenz (Alzheimer & vaskulär) & Akutes Delir",
+                        subtopics: {
+                            definition: "• **Demenz:** Chronisch-progredienter Verlust kognitiver Fähigkeiten (> 6 Monate) bei klarem Bewusstsein.\n• **Delir:** Akuter, fluktuierender Verwirrtheitszustand mit Bewusstseins- und Aufmerksamkeitsstörung (medizinischer Notfall!).",
+                            formen_ursachen: "• **Alzheimer-Demenz (60 %):** Beta-Amyloid-Plaques und Tau-Fibrillen.\n• **Vaskuläre Demenz:** Durchblutungsstörungen.\n• **Delir-Auslöser:** Infekte (HWI, Pneumonie!), Exsikkose, Schmerz, OP/Narkose, Medikamente (Anticholinergika), Ortswechsel.",
+                            symptome: "• **Demenz:** Gedächtnisstörungen (Kurzzeitgedächtnis zuerst), Wortfindungsstörungen, Apraxie, Agnosie, Weglauftendenz, Tag-Nacht-Umkehr.\n• **Delir:** Akuter Beginn, schwankender Verlauf (abends schlimmer), Halluzinationen, Unruhe (hyperaktiv) oder Apathie (hypoaktiv).",
+                            risikofaktoren: "Hohes Lebensalter, vaskuläre Risikofaktoren, Hör-/Sehminderung, Polymedikation.",
+                            diagnostik: "Fremdanamnese, MMST / DemTect / Uhrentest, CAM-Score (Delir-Screening), Labor/Urin/Infektsuche, cCT.",
+                            therapie: "• **Demenz:** Antidementiva (Donepezil, Memantin), nicht-medikamentöse Therapien.\n• **Delir:** Ursachen beheben (Infekt behandeln, Flüssigkeit, Schmerztherapie!), Reorientierung, ggf. niedrig dosiert Haloperidol/Risperidon.",
+                            pflegemaßnahmen: "• **Validation (nach Naomi Feil):** Gefühle anerkennen, nicht korrigieren oder diskutieren!\n• **Biografiearbeit & Struktur:** Feste Bezugspersonen, klare Tagesstruktur, Uhren/Kalender, Brille & Hörgerät anlegen.\n• **Sicherheit & Ernährung:** Fingerfood bei Unruhe, versteckte Ausgänge/Sensormatten statt FEM, BESD-Skala zur Schmerzerfassung.",
+                            präv: "Delirprävention im Krankenhaus: Frühmobilisation, Ausreichend Trinken, Seh-/Hörhilfen sofort geben, Reorientierung, Schmerzfreiheit.",
+                            merksatz: "Demenz = schleichend über Monate | Delir = akut in Stunden/Tagen (immer nach Infekt, Schmerz oder Exsikkose suchen!). Quelle: Pflege Heute."
+                        }
+                    },
+                    {
+                        id: "parkinson",
+                        title: "Morbus Parkinson (Parkinson-Syndrom)",
+                        subtopics: {
+                            definition: "Chronisch-progrediente neurodegenerative Erkrankung durch Untergang dopaminerger Neuronen in der Substantia nigra (Dopaminmangel).",
+                            formen_ursachen: "• **Idiopathisches Parkinson-Syndrom (IPS, ca. 75 %):** Unbekannte Ursache.\n• **Sekundär:** Medikamentös (Neuroleptika), vaskulär.",
+                            symptome: "• **Kardinalsymptome:** Bradykinese/Akinese (Bewegungsarmut, kleinschrittiger Gang, Hypomimie), Rigor (Muskelstarre, Zahnradphänomen), Ruhetremor (4–6 Hz, ‚Pillendreher‘), posturale Instabilität (Sturzgefahr!).\n• **Begleitsymptome:** Obstipation, Dysphagie, Hypersalivation, Orthostase, Depression.",
+                            risikofaktoren: "Höheres Lebensalter, genetische Faktoren, Pestizide.",
+                            diagnostik: "Klinische Untersuchung, L-Dopa-Test, cMRT, DaTSCAN.",
+                            therapie: "L-Dopa + Decarboxylasehemmer (z. B. Levodopa/Benserazid), Dopaminagonisten, MAO-B-Hemmer, Physiotherapie/Logopädie.",
+                            pflegemaßnahmen: "• **Medikamenten-Timing:** L-Dopa EXAKT pünktlich geben (30 Min. vor oder 90 Min. nach eiweißreicher Mahlzeit – Eiweiß hemmt Resorption!).\n• **Sturzprophylaxe:** Stolperfallen entfernen, akustische/optische Startreize (Cues) beim ‚Freezing‘.\n• **Ernährung & Ausscheidung:** Aspirations- und Obstipationsprophylaxe, Zeit lassen beim Essen.",
+                            präv: "Tägliche Bewegungstherapie, Sturz- und Kontrakturenprophylaxe, Schlucktraining.",
+                            merksatz: "L-Dopa niemals zusammen mit eiweißreichen Mahlzeiten (Milch, Fleisch) geben – Aminosäuren konkurrieren an der Blut-Hirn-Schranke! Quelle: DGN-Leitlinie."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "gi",
+                name: "GI and Liver System",
+                icon: "ph-cooking-pot",
+                color: "text-amber-600 bg-amber-50",
+                topics: [
+                    {
+                        id: "gi_blutung",
+                        title: "Gastrointestinale Blutung (Obere & Untere GI-Blutung)",
+                        subtopics: {
+                            definition: "Akuter oder chronischer Blutverlust in das Lumen des Verdauungstraktes (oberhalb vs. unterhalb des Treitz-Bandes).",
+                            formen_ursachen: "• **Obere GI-Blutung (ca. 85 %):** Ulcus ventriculi/duodeni, Ösophagusvarizen, Refluxösophagitis, Mallory-Weiss-Syndrom.\n• **Untere GI-Blutung (ca. 15 %):** Divertikelblutung, kolorektales Karzinom, CED, Hämorrhoiden.",
+                            symptome: "• **Obere GI-Blutung:** Hämatemesis (Bluterbrechen), Kaffeesatzerbrechen, Meläna (Teerstuhl – schwarz, glänzend, übelriechend).\n• **Untere GI-Blutung:** Hämatochezie (frisches rotes Blut im Stuhl).\n• **Allgemein:** Hypovolämischer Schock (Tachykardie, Hypotonie, Blässe, Kaltschweißigkeit).",
+                            risikofaktoren: "NSAR (Ibuprofen, Diclofenac), Antikoagulanzien, Leberzirrhose (Varizen), Helicobacter pylori.",
+                            diagnostik: "Notfall-ÖGD (Gastroskopie) bzw. Koloskopie, Labor (Hb, Gerinnung, Kreuzblut!), Vitalzeichen.",
+                            therapie: "Kreislaufstabilisierung (2 großlumige pVK, Volumen, EK-Transfusion), PPI hochdosiert i.v. (Pantoprazol), endoskopische Blutstillung (Clip, Unterspritzung, Gummibandligatur).",
+                            pflegemaßnahmen: "• Sofort Arzt informieren (ISBAR), Nahrungskarenz (nüchtern für Endoskopie!).\n• Schocklagerung (bei Ösophagusvarizen Oberkörper hoch wegen Aspirationsgefahr!).\n• Engmaschige Vitalzeichen- und Ausscheidungskontrolle, Erbrochenes/Stuhl asservieren.",
+                            präv: "Magenschutz (PPI) bei Dauertherapie mit NSAR + Kortison/Antikoagulanzien.",
+                            merksatz: "Teerstuhl (Meläna) deutet meist auf eine obere GI-Blutung hin (Kontakt mit Magensäure färbt Blut schwarz)! Quelle: DGVS-Leitlinie."
+                        }
+                    },
+                    {
+                        id: "leberzirrhose",
+                        title: "Leberzirrhose & Komplikationen (Aszites, Varizen, HE)",
+                        subtopics: {
+                            definition: "Irreversibler bindegewebiger Umbau der Leber mit Zerstörung der Läppchenarchitektur und portaler Hypertension.",
+                            formen_ursachen: "Alkoholabusus (ca. 50 %), chronische Virushepatitis B/C, nicht-alkoholische Fettleberhepatitis (NASH).",
+                            symptome: "• **Leberhautzeichen:** Spider naevi, Palmarerythem, Lackzunge, Ikterus, Pruritus, Gynäkomastie.\n• **Komplikationen:** Aszites (Bauchwassersucht), Ösophagusvarizenblutung, Hepatische Enzephalopathie (Flapping Tremor, Verwirrtheit, Foetor hepaticus).",
+                            risikofaktoren: "Alkoholkonsum, metabolisches Syndrom, ungeschützte Kontakte/Nadelstichverletzungen.",
+                            diagnostik: "Sonografie Abdomen, Elastografie (FibroScan), Labor (Quick/INR erhöht, Albumin erniedrigt, Bilirubin, Ammoniak), ÖGD.",
+                            therapie: "Alkoholkarenz, Aszitestherapie (Spironolacton + Torasemid, Parazentese + Albumin), Lactulose & Rifaximin bei hepatischer Enzephalopathie, nicht-selektive Betablocker (Propranolol/Carvedilol).",
+                            pflegemaßnahmen: "• Tägliche Gewichts- und Bauchumfangsmessung, Flüssigkeitsbilanz.\n• Stuhlgangskontrolle (unter Lactulose Ziel: 2–3 weiche Stühle/Tag zur Ammoniak-Ausscheidung!).\n• Blutungsprophylaxe (weiche Zahnbürste, kein ASS/NSAR), Hautpflege bei Pruritus.",
+                            präv: "Alkoholverzicht, Hepatitis-A/B-Impfung, Gewichtsreduktion.",
+                            merksatz: "Lactulose senkt den pH-Wert im Darm und bindet Ammoniak – wichtigste Therapie bei Hepatischer Enzephalopathie! Quelle: DGVS-Leitlinie."
+                        }
+                    },
+                    {
+                        id: "ileus",
+                        title: "Ileus (Darmverschluss – mechanisch vs. paralytisch)",
+                        subtopics: {
+                            definition: "Lebensbedrohliche Unterbrechung der Darmpassage mit Gefahr von Darmnekrose, Perforation und Peritonitis.",
+                            formen_ursachen: "• **Mechanischer Ileus:** Verlegung des Darmlumens durch Briden/Verwachsungen (nach Vor-OPs), Tumoren, inkarzerierte Hernien, Gallensteine.\n• **Paralytischer Ileus:** Lähmung der Darmmuskulatur durch Peritonitis, postoperativ, Opioide, Hypokaliämie.",
+                            symptome: "• **Mechanisch:** Kolikartige Bauchschmerzen, Erbrechen (später Miserere = Koterbrechen!), hochgestellte metallische Darmgeräusche.\n• **Paralytisch:** Diffuse Schmerzen, ‚Totenstille‘ bei der Auskultation, geblähtes Abdomen, Stuhl- und Windverhalt.",
+                            risikofaktoren: "Bauchoperationen in der Vorgeschichte, Darmtumoren, Hernien, starke Opioidtherapie.",
+                            diagnostik: "Auskultation & Palpation Abdomen, Sonografie, Röntgen-/CT-Abdomen (Spiegelbildung!), Labor (Laktat, Elektrolyte, CRP).",
+                            therapie: "• **Sofortmaßnahmen:** Nahrungskarenz, Ablaufsonde (Magensonde), i.v.-Flüssigkeit & Elektrolytausgleich.\n• **Mechanisch:** Notfall-Operation.\n• **Paralytisch:** Konservative Stimulation (Neostigmin, Prokinetika, Kaliumausgleich).",
+                            pflegemaßnahmen: "Sofort Arzt rufen, Nahrungskarenz strikt einhalten, OP-Vorbereitung, Bilanzierung, Schmerz- und Kreislaufüberwachung.",
+                            präv: "Frühmobilisation nach Bauch-OPs, Obstipationsprophylaxe (v. a. unter Opioiden).",
+                            merksatz: "Hochgestellte Darmgeräusche = mechanischer Ileus | Totenstille = paralytischer Ileus! Quelle: Pflege Heute."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "excretory",
+                name: "Excretory System",
+                icon: "ph-drop",
+                color: "text-cyan-600 bg-cyan-50",
+                topics: [
+                    {
+                        id: "ckd_anv",
+                        title: "Chronische Niereninsuffizienz (CKD) & Akutes Nierenversagen (ANV)",
+                        subtopics: {
+                            definition: "• **ANV:** Plötzlicher, potenziell reversibler Abfall der Nierenfunktion.\n• **CKD:** Irreversibler Funktionsverlust der Nieren über > 3 Monate (Stadien G1–G5 nach GFR).",
+                            formen_ursachen: "• **Prärenal (ca. 60 %):** Exsikkose, Schock, Herzinsuffizienz.\n• **Intrarenal:** Glomerulonephritis, nephrotoxische Medikamente (NSAR, Kontrastmittel).\n• **Postrenal:** Harnabflussstörung (BPH, Nierensteine).\n• **CKD-Hauptursachen:** Diabetes mellitus, arterielle Hypertonie.",
+                            symptome: "Oligurie (< 500 ml/24 h) / Anurie (< 100 ml/24 h), Ödeme, Hypertonie, urämischer Foetor, Pruritus, Übelkeit, renale Anämie (EPO-Mangel), Hyperkaliämie (Herzrhythmusstörungen!).",
+                            risikofaktoren: "Diabetes mellitus, Hypertonie, Exsikkose, NSAR-Dauergebrauch, Kontrastmittelgabe.",
+                            diagnostik: "Labor (Kreatinin, Harnstoff, GFR, Kalium, BGA/metabolische Azidose), Urinstatus, Nierensonografie.",
+                            therapie: "Flüssigkeits- und Elektrolytmanagement, Absetzen nephrotoxischer Medikamente, Schleifendiuretika, EPO, Phosphatbinder, Nierenersatzverfahren (Dialyse).",
+                            pflegemaßnahmen: "• Strenge Flüssigkeitsbilanzierung (Trinkmenge = Ausfuhr des Vortages + 500 ml Perspiratio insensibilis) und tägliches Wiegen.\n• Kalium- und phosphatarme Ernährung schulen.\n• **Dialyse-Shunt-Pflege:** Täglich Schwirren tasten/abhören! Am Shunt-Arm KEINE Blutdruckmessung, KEINE Blutentnahme, KEINE Injektion!",
+                            präv: "Gute Blutzucker- und Blutdruckeinstellung, ausreichende Hydratation vor Kontrastmittelgabe.",
+                            merksatz: "Am Dialyse-Shunt-Arm: Kein RR, keine Blutentnahme, kein pVK! Täglich ‚Schwirren‘ kontrollieren! Quelle: Pflege Heute."
+                        }
+                    },
+                    {
+                        id: "hwi",
+                        title: "Harnwegsinfektionen (HWI): Zystitis & Pyelonephritis",
+                        subtopics: {
+                            definition: "• **Zystitis (untere HWI):** Entzündung der Harnblasenschleimhaut.\n• **Pyelonephritis (obere HWI):** Bakterielle Entzündung des Nierenbeckens und Nierenparenchyms.",
+                            formen_ursachen: "Meist aszendierende Infektion mit Darmbakterien (ca. 80 % *Escherichia coli*). Begünstigt durch Blasenverweilkatheter (DK).",
+                            symptome: "• **Zystitis:** Dysurie, Algurie, Pollakisurie, Imperativer Harndrang, suprapubischer Schmerz.\n• **Pyelonephritis:** Zusätzlich hohes Fieber, Schüttelfrost, klopfschmerzhaftes Nierenlager, Flankenschmerz, Übelkeit.",
+                            risikofaktoren: "Weibliches Geschlecht (kurze Harnröhre), Blasenverweilkatheter, Restharn (BPH), Diabetes mellitus, Exsikkose.",
+                            diagnostik: "Urinstix (Leukozyten, Nitrit, Erythrozyten), Urinkultur vor Antibiotikagabe, Sonografie (Harnstau?), Labor (CRP, Leukozyten).",
+                            therapie: "Ausreichende Flüssigkeitszufuhr (‚Durchspülung‘), Analgesie/Spasmolytika, gezielte Antibiotikatherapie (z. B. Fosfomycin, Pivmecillinam; bei Pyelonephritis Cephalosporine/Fluorchinolone).",
+                            pflegemaßnahmen: "• Trinkmenge steigern (2–2,5 Liter/Tag, sofern keine Herz-/Niereninsuffizienz).\n• **Katheterpflege:** Strenge Indikationsprüfung (DK so früh wie möglich entfernen!), geschlossenes Ableitungssystem niemals diskonnektieren, Beutel immer unter Blasenniveau ohne Bodenkontakt.",
+                            präv: "Intimpflege von vorne nach hinten (symphysen-anal), regelmäßige Blasenentleerung, aseptisches Kathetermanagement (KRINKO).",
+                            merksatz: "Ein Blasenverweilkatheter (DK) ist der häufigste Auslöser nosokomialer Harnwegsinfekte – tägliche Indikationsprüfung! Quelle: KRINKO / AWMF."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "reproductive",
+                name: "Reproductive System",
+                icon: "ph-gender-intersex",
+                color: "text-pink-600 bg-pink-50",
+                topics: [
+                    {
+                        id: "mammakarzinom",
+                        title: "Mammakarzinom (Brustkrebs) & Lymphödem-Prävention",
+                        subtopics: {
+                            definition: "Häufigster maligner Tumor der Frau (selten auch bei Männern), meist ausgehend von den Milchgängen (duktales Karzinom).",
+                            formen_ursachen: "Invasives duktales vs. lobuläres Karzinom. Hormonrezeptor-positiv (ER/PR+), HER2-positiv oder Triple-negativ.",
+                            symptome: "Schmerzloser, derber, schlecht verschieblicher Knoten (meist oberer äußerer Quadrant), Hauteinziehungen (‚Orangenhaut‘), Mamillenretraktion, blutige Sekretion.",
+                            risikofaktoren: "Alter, genetische Disposition (BRCA1/BRCA2), frühe Menarche/späte Menopause, Adipositas, Alkohol, Hormonersatztherapie.",
+                            diagnostik: "Tastuntersuchung, Mammografie, Mammasonografie, Stanzbiopsie, Staging (CT, Skelettszintigrafie).",
+                            therapie: "Brusterhaltende Therapie (BET) + Bestrahlung oder Mastektomie (Ablatio mammae), Sentinel-Lymphknotenbiopsie, Chemotherapie, Antihormontherapie (Tamoxifen), Antikörpertherapie.",
+                            pflegemaßnahmen: "• **Nach axillärer Lymphonodektomie (Lymphödem-Prävention!):** Am betroffenen Arm KEINE Blutdruckmessung, KEINE Blutentnahme/Injektion, keine engen Ärmel, Verletzungen vermeiden!\n• Psychosoziale Begleitung (verändertes Körperbild), Redon-Drainage beobachten.",
+                            präv: "Monatliche Selbstuntersuchung der Brust, Mammografie-Screening (ab 50 Jahren).",
+                            merksatz: "Nach Entfernung der Achsellymphknoten am betroffenen Arm: Kein RR, keine Blutentnahme, keine Injektion! Quelle: Pflege Heute."
+                        }
+                    },
+                    {
+                        id: "bph_prostata",
+                        title: "Benigne Prostatahyperplasie (BPH) & Prostatakarzinom",
+                        subtopics: {
+                            definition: "• **BPH:** Gutartige Vergrößerung der Prostata im Bereich der Harnröhre.\n• **Prostatakarzinom:** Häufigster maligner Tumor des Mannes (meist periphere Zone).",
+                            formen_ursachen: "Altersbedingte hormonelle Veränderungen (Dihydrotestosteron).",
+                            symptome: "• **BPH (Stadien I–III nach Alken):** Abgeschwächter Harnstrahl, Startverzögerung, Pollakisurie, Nykturie, Restharnbildung, Überlaufinkontinenz bis zum akuten Harnverhalt.\n• **Prostatakarzinom:** Lange symptomlos, spät Knochenschmerzen (Metastasen).",
+                            risikofaktoren: "Alter (> 50 Jahre), familiäre Vorbelastung.",
+                            diagnostik: "Digital-rektale Untersuchung (DRU), transrektaler Ultraschall (TRUS), Restharnbestimmung, PSA-Wert, Prostatabiopsie.",
+                            therapie: "• **BPH:** Alphablocker (Tamsulosin), 5-Alpha-Reduktasehemmer (Finasterid), operativ TUR-P (transurethrale Resektion).\n• **Karzinom:** Radikale Prostatektomie, Bestrahlung, Hormonentzugstherapie.",
+                            pflegemaßnahmen: "• **Post-TUR-P:** Kontinuierliche Blasenspülung über 3-Wege-Spülkatheter! Spülflüssigkeit und Urinfarbe überwachen (cave: Blasentamponade bei Koageln!), Bilanzierung.\n• Beckenbodentraining nach Katheterentfernung (postoperative Inkontinenz).",
+                            präv: "Krebsfrüherkennung für Männer ab 45 Jahren.",
+                            merksatz: "Nach TUR-P Spülkatheter engmaschig auf Durchgängigkeit und Farbe prüfen (Kirschrot = verstärkte Blutung / Gefahr der Blasentamponade)! Quelle: Pflege Heute."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "msk",
+                name: "Musculoskeletal System",
+                icon: "ph-bone",
+                color: "text-orange-600 bg-orange-50",
+                topics: [
+                    {
+                        id: "hueft_tep",
+                        title: "Koxarthrose & Hüft-Totalendoprothese (Hüft-TEP)",
+                        subtopics: {
+                            definition: "Degenerative Gelenkerkrankung des Hüftgelenks mit Knorpelabbau; bei fortgeschrittener Arthrose oder Schenkelhalsfraktur Ersatz durch Hüft-TEP.",
+                            formen_ursachen: "Primäre (altersbedingte) vs. sekundäre Koxarthrose (Hüftdysplasie, Trauma, Adipositas). Prothesenverankerung: zementiert, zementfrei oder Hybrid.",
+                            symptome: "Anlaufschmerz, Belastungsschmerz in Leiste/Oberschenkel, Bewegungseinschränkung (Innenrotation/Abduktion), Schonhinken.",
+                            risikofaktoren: "Alter, Übergewicht, Fehlstellungen, schwere körperliche Arbeit.",
+                            diagnostik: "Klinische Untersuchung, Röntgen des Beckens/Hüftgelenks in 2 Ebenen.",
+                            therapie: "Konservativ (Physiotherapie, Analgesie, Gewichtsreduktion) oder operativ (Implantation einer Hüft-TEP).",
+                            pflegemaßnahmen: "• **Luxationsprophylaxe (entscheidend!):**\n  1. Beine NICHT übereinanderschlagen (Adduktion vermeiden!).\n  2. Hüftbeugung (Flexion) NICHT über 90° (kein tiefes Sitzen, Toilettensitzerhöhung!).\n  3. Keine extreme Außen- oder Innenrotation.\n• **Mobilisation:** Aufstehen über die operierte Seite (oder nach Hausstandard mit Abduktionskissen), Gehstützen im 3-Punkte-Gang.\n• **Prophylaxen:** Thromboseprophylaxe (NMH + MTPS), pDMS-Kontrolle, Wund-/Redon-Kontrolle.",
+                            präv: "Gelenkschonende Bewegung (Schwimmen, Radfahren), Normalgewicht.",
+                            merksatz: "Hüft-TEP Luxationsschutz: Keine Beugung > 90°, Beine nicht übereinanderschlagen, nicht verdrehen! Quelle: Pflege Heute."
+                        }
+                    },
+                    {
+                        id: "osteoporose",
+                        title: "Osteoporose",
+                        subtopics: {
+                            definition: "Systemische Skeletterkrankung mit verminderter Knochendichte und gestörter Mikroarchitektur -> erhöhtes Frakturrisiko.",
+                            formen_ursachen: "• **Primäre Osteoporose (95 %):** Postmenopausale (Östrogenmangel) und senile Osteoporose.\n• **Sekundäre Osteoporose (5 %):** Kortison-Dauertherapie, Hyperthyreose, Immobilität.",
+                            symptome: "Lange asymptomatisch; später Rückenschmerzen, Größenverlust (> 4 cm), Rundrücken (Witwenbuckel), Frakturen ohne adäquates Trauma (Wirbelkörper-, Schenkelhals-, distale Radiusfraktur).",
+                            risikofaktoren: "Weibliches Geschlecht, Menopause, Immobilität, Kalzium-/Vitamin-D-Mangel, Untergewicht, Rauchen, Glukokortikoide.",
+                            diagnostik: "Knochendichtemessung (DXA-Scan: T-Score ≤ -2,5 SD), Röntgen der Wirbelsäule, Labor (Kalzium, Vitamin D, alkalische Phosphatase).",
+                            therapie: "Basistherapie: Kalzium (1000 mg/Tag) + Vitamin D3 (800–1000 IE/Tag). Spezifisch: Bisphosphonate (z. B. Alendronat), Denosumab.",
+                            pflegemaßnahmen: "• **Bisphosphonat-Einnahme (Prüfungsklassiker!):** Morgens nüchtern mit einem großen Glas Leitungswasser (kein Mineralwasser/Kaffee!) einnehmen und danach 30 Minuten AUFRECHT sitzen/stehen (verhindert schwere Ösophagitis!).\n• **Sturzprophylaxe (DNQP):** Sicheres Schuhwerk, Stolperfallen beseitigen, Hüftprotektoren.",
+                            präv: "Regelmäßige Bewegung im Freien (Sonnenlicht für Vitamin D, Muskelzug stärkt Knochen), kalziumreiche Ernährung.",
+                            merksatz: "Bisphosphonate: Nüchtern mit Leitungswasser einnehmen und 30 Min. aufrecht bleiben (nicht wieder hinlegen)! Quelle: DVO-Leitlinie Osteoporose."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "endocrine",
+                name: "Endocrine System",
+                icon: "ph-dna",
+                color: "text-emerald-600 bg-emerald-50",
+                topics: [
+                    {
+                        id: "diabetes",
+                        title: "Diabetes mellitus Typ 1 & Typ 2 sowie Akutkomplikationen",
+                        subtopics: {
+                            definition: "Chronische Stoffwechselerkrankung mit Hyperglykämie durch absoluten (Typ 1) oder relativen (Typ 2) Insulinmangel.",
+                            formen_ursachen: "• **Typ 1:** Autoimmunbedingte Zerstörung der Beta-Zellen (absoluter Insulinmangel).\n• **Typ 2:** Insulinresistenz + Sekretionsstörung (Adipositas, metabolisches Syndrom).\n• **Gestationsdiabetes:** Erstmals in der Schwangerschaft auftretend.",
+                            symptome: "• **Hyperglykämie:** Polyurie, Polydipsie, Müdigkeit, Gewichtsverlust, Azetongeruch (Ketoazidose bei Typ 1).\n• **Hypoglykämie (BZ < 50–60 mg/dl):** Zittern, Kaltschweißigkeit, Tachykardie, Heißhunger, Verwirrtheit bis Koma.",
+                            risikofaktoren: "Adipositas, Bewegungsmangel, familiäre Belastung, arterielle Hypertonie.",
+                            diagnostik: "Nüchtern-BZ (≥ 126 mg/dl), HbA1c (≥ 6,5 %), oGTT, Urinstatus (Glukosurie, Ketonkörper).",
+                            therapie: "• **Typ 1:** Intensivierte Insulintherapie (ICT: Basis-Bolus) oder Insulinpumpe.\n• **Typ 2:** Lebensstiländerung, Metformin, SGLT2-Hemmer, GLP-1-RA, ggf. Insulin.",
+                            pflegemaßnahmen: "• **Hypoglykämie-Notfall:** Bei Bewusstsein 10–20 g schnelle Kohlenhydrate (Traubenzucker/Apfelsaft), danach langsame KH (Brot). Bei Bewusstlosigkeit: Stabile Seitenlage, Glukose 40 % i.v. (Arzt) oder Glukagon i.m./nasal!\n• **Insulin-Injektion:** s.c. in Bauch/Oberschenkel, Spritzstellenrotation (verhindert Lipohypertrophie!), Spritz-Ess-Abstand je nach Insulintyp.\n• **Diabetisches Fußsyndrom (DFS):** Tägliche Fußinspektion (Spiegel), nicht barfuß laufen, keine Wärmflaschen, Nagelpflege durch Podologen!",
+                            präv: "Gewichtsnormalisierung, Bewegung, Patientenschulung, jährliche Augen- und Nierenkontrolle.",
+                            merksatz: "Hypoglykämie = akute Lebensgefahr für das Gehirn! Bei Bewusstlosigkeit niemals etwas einflößen (Aspirationsgefahr!). Quelle: NVL Typ-2-Diabetes."
+                        }
+                    },
+                    {
+                        id: "schilddruese",
+                        title: "Hyperthyreose, Hypothyreose & Thyreoidektomie-Nachsorge",
+                        subtopics: {
+                            definition: "Über- (Hyperthyreose) bzw. Unterfunktion (Hypothyreose) der Schilddrüse mit gestörter Produktion von T3 und T4 (TSH erniedrigt vs. erhöht).",
+                            formen_ursachen: "• **Hyperthyreose:** Morbus Basedow (Autoantikörper TRAK, Merseburger Trias: Struma, Exophthalmus, Tachykardie), Schilddrüsenautonomie.\n• **Hypothyreose:** Hashimoto-Thyreoiditis, Zustand nach Thyreoidektomie/Radiojodtherapie.",
+                            symptome: "• **Hyperthyreose:** Tachykardie, Vorhofflimmern, Gewichtsverlust trotz Heißhunger, Schwitzen, Wärmeintoleranz, Unruhe, Tremor, Diarrhö.\n• **Hypothyreose:** Bradykardie, Gewichtszunahme, Frieren, Müdigkeit, Obstipation, trockene Haut, Myxödem.",
+                            risikofaktoren: "Jodmangel (Struma), Autoimmunerkrankungen, familiäre Disposition.",
+                            diagnostik: "Labor (TSH, fT3, fT4, Antikörper TRAK/TPO-AK), Schilddrüsensonografie, Szintigrafie.",
+                            therapie: "• **Hyperthyreose:** Thyreostatika (Thiamazol, Carbimazol), Betablocker, Radiojodtherapie oder OP.\n• **Hypothyreose:** Lebenslange Substitution mit L-Thyroxin.",
+                            pflegemaßnahmen: "• **L-Thyroxin-Einnahme:** Morgens nüchtern mindestens 30 Minuten vor dem Frühstück mit Wasser einnehmen!\n• **Nach Thyreoidektomie (3 Hauptkomplikationen überwachen!):**\n  1. **Nachblutung:** Halsumfang/Verband prüfen -> Erstickungsgefahr!\n  2. **Rekurrensparese:** Stimmkontrolle (Heiserkeit nach OP prüfen!).\n  3. **Hypokalzämie (Nebenschilddrüsen):** Kribbeln um den Mund/Hände (Tetanie) -> Kalzium bereitstellen!",
+                            präv: "Verwendung von jodiertem Speisesalz.",
+                            merksatz: "Nach Schilddrüsen-OP immer auf 3 Dinge achten: Halsumfang (Nachblutung), Stimme (Rekurrensparese) und Kribbeln (Hypokalzämie)! Quelle: Pflege Heute."
+                        }
+                    }
+                ]
+            },
+            {
+                id: "emergency",
+                name: "Emergency & Notfallmanagement (ERC)",
+                icon: "ph-siren",
+                color: "text-red-600 bg-red-50",
+                topics: [
+                    {
+                        id: "reanimation",
+                        title: "Herz-Kreislauf-Stillstand (Cardiac Arrest) & Reanimation (BLS/ALS)",
+                        subtopics: {
+                            definition: "Plötzliches Sistieren der mechanischen Herzaktion und der Spontanatmung. Ohne Reanimation innerhalb von 3–5 Minuten irreversible Hirnschäden.",
+                            formen_ursachen: "• **Defibrillierbare Rhythmen:** Kammerflimmern (VF), pulslose ventrikuläre Tachykardie (pVT).\n• **Nicht-defibrillierbare Rhythmen:** Asystolie, pulslose elektrische Aktivität (PEA).\n• **Reversible Ursachen (4 H & HITS):** Hypoxie, Hypovolämie, Hypo-/Hyperkaliämie, Hypothermie | Herzbeuteltamponade, Intoxikation, Thromboembolie (LE/MI), Spannungspneumothorax.",
+                            symptome: "Bewusstlosigkeit (keine Reaktion auf Ansprache und Schmerzreiz), keine normale Atmung (Schnappatmung = Atemstillstand!), kein Karotispuls.",
+                            risikofaktoren: "Akuter Myokardinfarkt, schwere Herzrhythmusstörungen, Lungenembolie, Hypoxie, Elektrolytentgleisungen.",
+                            diagnostik: "Bewusstseinskontrolle, Atemkontrolle (max. 10 Sekunden: Sehen, Hören, Fühlen), EKG-Rhythmusanalyse über Defibrillator/AED.",
+                            therapie: "• **BLS-Algorithmus (ERC):** Notruf / innerklinisches Notfallteam alarmieren + AED/Notfallwagen holen lassen -> Sofort 30 Thoraxkompressionen (Mitte Brustkorb, 5–6 cm tief, 100–120/Min.) : 2 Beatmungen.\n• **ALS:** Frühzeitige Defibrillation bei VF/pVT, Adrenalin 1 mg i.v. (sofort bei Asystolie/PEA; nach 3. Schock bei VF/pVT), Amiodaron 300 mg nach 3. Schock.",
+                            pflegemaßnahmen: "• Sofort harte Unterlage (Reanimationsbrett / CPR-Funktion am Klinikbett aktivieren).\n• Thoraxkompressionen mit minimalen Unterbrechungen (< 5 Sek.), Helferwechsel alle 2 Minuten!\n• Dokumentation der Uhrzeit (Kollaps, Beginn CPR, Medikamente, Schocks) für das Notfallteam.",
+                            präv: "Frühzeitiges Erkennen kritischer Patienten mittels ABCDE-Schema und EWS (Early Warning Score).",
+                            merksatz: "30 : 2 | 100–120/Min. | 5–6 cm Tiefe | Schnappatmung = Reanimationspflichtig! Quelle: ERC-Leitlinien Reanimation."
+                        }
+                    },
+                    {
+                        id: "anaphylaxie",
+                        title: "Anaphylaxie & Anaphylaktischer Schock",
+                        subtopics: {
+                            definition: "Akute, systemische, lebensbedrohliche allergische Sofortreaktion (Typ-I-Allergie) mit massiver Histaminausschüttung, Vasodilatation und Bronchospasmus.",
+                            formen_ursachen: "• **Auslöser:** Medikamente (Antibiotika wie Penicillin, Röntgenkontrastmittel, NSAR), Nahrungsmittel (Nüsse, Meeresfrüchte), Insektengifte.\n• **Schweregrade I–IV:** I (Hautreaktion), II (Kreislauf/Atmung), III (Schock, schwerer Bronchospasmus), IV (Atem-/Kreislaufstillstand).",
+                            symptome: "Urtikaria (Quaddeln), Pruritus, Angioödem (Zungen-/Larynxschwellung -> inspiratorischer Stridor!), Dyspnoe, Tachykardie, Blutdruckabfall, Übelkeit.",
+                            risikofaktoren: "Bekannte Allergien, Asthma bronchiale.",
+                            diagnostik: "Klinisches Bild + zeitlicher Zusammenhang mit Allergenexposition, Vitalzeichen (RR, Puls, SpO₂).",
+                            therapie: "• **Sofort:** Allergenzufuhr (Infusion!) SOFORT stoppen!\n• **Medikament der 1. Wahl:** Adrenalin (Epinephrin) 0,3–0,5 mg i.m. in den äußeren Oberschenkel!\n• **Weitere Maßnahmen:** O₂-Gabe (10–15 L/Min.), großlumige pVK + Volumengabe (Kristalloide), H1-/H2-Antihistaminika und Prednisolon i.v.",
+                            pflegemaßnahmen: "• Infusion sofort abklemmen (Zugang für Notfallmedikamente belassen, neues System verwenden!).\n• **Lagerung:** Bei Atemnot Oberkörper hoch; bei Kreislaufschock Schocklagerung (Beine hoch).\n• Notfallteam alarmieren (ISBAR), Vitalzeichen engmaschig überwachen.",
+                            präv: "Sorgfältige Allergieanamnese bei Aufnahme, Allergiepass, Notfallset (Adrenalin-Autoinjektor) für Risikopatienten.",
+                            merksatz: "Bei Anaphylaxie unter laufender Infusion: Infusion SOFORT stoppen und Adrenalin i.m. vorbereiten! Quelle: AWMF-Leitlinie Anaphylaxie."
+                        }
+                    },
+                    {
+                        id: "sepsis",
+                        title: "Sepsis & Septischer Schock",
+                        subtopics: {
+                            definition: "Lebensbedrohliche Organdysfunktion, verursacht durch eine fehlregulierte Wirtsantwort auf eine Infektion (Notfall wie Herzinfarkt oder Schlaganfall!).",
+                            formen_ursachen: "Häufigste Fokusse: Pneumonie (ca. 50 %), Harnwegsinfekte/Urosepsis, abdominelle Infekte (Peritonitis), Katheterinfektionen (ZVK).",
+                            symptome: "• **qSOFA-Screening (≥ 2 Punkte = Hochrisiko!):**\n  1. Atemfrequenz ≥ 22/Min.\n  2. Veränderter Bewusstseinszustand (Verwirrtheit/Somnolenz)\n  3. Systolischer Blutdruck ≤ 100 mmHg.\n• Außerdem: Fieber (> 38,3 °C) oder Hypothermie (< 36 °C), Tachykardie (> 90/Min.), marmorierte Haut.",
+                            risikofaktoren: "Hohes Alter, Immunsuppression, invasive Katheter (ZVK, DK), chronische Erkrankungen.",
+                            diagnostik: "qSOFA / SOFA-Score, 2 Paar Blutkulturen VOR Antibiotikagabe, BGA (Laktat > 2 mmol/L!), PCT, CRP, Fokussuche.",
+                            therapie: "• **Hour-1-Bundle (innerhalb 1 Stunde!):**\n  1. Laktat messen\n  2. Blutkulturen abnehmen (vor Antibiose!)\n  3. Breitspektrum-Antibiotikum i.v. starten\n  4. Kristalloide Flüssigkeit (30 ml/kg KG) bei Hypotonie/Laktat ≥ 4\n  5. Vasopressoren (Noradrenalin) bei anhaltender Hypotonie.",
+                            pflegemaßnahmen: "Atemfrequenz und Bewusstsein aktiv überwachen (Atemfrequenz wird oft vergessen!), strenge Hygiene bei Kathetern, engmaschige Bilanzierung und Vitalzeichenkontrolle.",
+                            präv: "Konsequente Händedesinfektion, aseptische Katheterpflege, Impfungen.",
+                            merksatz: "qSOFA-Check: Atemfrequenz ≥ 22/Min., Verwirrtheit, RR syst. ≤ 100 mmHg -> Sofort Arzt alarmieren! Blutkulturen immer VOR der ersten Antibiotikagabe! Quelle: DGIIN / AWMF S3-Leitlinie Sepsis."
+                        }
+                    }
+                ]
+            }
+        ];
+
+        function selectSystem(sysId) {
+            selectedSystemId = sysId;
+            selectedTopicId = null;
+            renderCurrentModule('theory');
+        }
+
+        function selectTopic(topicId) {
+            selectedTopicId = topicId;
+            renderCurrentModule('theory');
+        }
+
+        function toggleAllSubtopics(openState) {
+            document.querySelectorAll('#module-view details').forEach(el => {
+                el.open = openState;
+            });
+        }
+
+        function renderTheory() {
+            // Level 1: System Overview
+            if (!selectedSystemId) {
+                return `
+                    <div class="space-y-3">
+                        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3.5 text-xs text-teal-950">
+                            <p class="font-extrabold flex items-center gap-1.5 mb-1">
+                                <i class="ph-fill ph-heartbeat text-base text-teal-700"></i> Organsysteme & Emergency (9 Subtopics)
+                            </p>
+                            <p class="text-[11px] leading-relaxed">
+                                Wähle ein Organsystem oder <strong>Emergency</strong>. Jedes Krankheitsbild ist in die 9 prüfungsrelevanten Abschnitte gegliedert.
+                            </p>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            ${clinicalSystemsData.map(sys => `
+                                <button onclick="selectSystem('${sys.id}')" class="w-full bg-white hover:bg-slate-50 active:scale-[0.99] transition-all p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3 text-left">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-xl ${sys.color} flex items-center justify-center shrink-0">
+                                            <i class="ph-fill ${sys.icon} text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900">${sys.name}</h3>
+                                            <p class="text-[11px] text-slate-500 mt-0.5">${sys.topics.length} Prüfungs-Themen</p>
+                                        </div>
+                                    </div>
+                                    <i class="ph-bold ph-caret-right text-slate-400 text-lg"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const system = clinicalSystemsData.find(s => s.id === selectedSystemId);
+            if (!system) return '';
+
+            // Level 2: Topics inside Selected System
+            if (!selectedTopicId) {
+                return `
+                    <div class="space-y-3">
+                        <button onclick="selectSystem(null)" class="text-xs font-extrabold text-teal-700 flex items-center gap-1.5 bg-teal-50 border border-teal-200 px-3 py-2 rounded-xl">
+                            <i class="ph-bold ph-arrow-left"></i> Alle Organsysteme
+                        </button>
+
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl ${system.color} flex items-center justify-center shrink-0">
+                                <i class="ph-fill ${system.icon} text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-extrabold text-sm text-slate-900">${system.name}</h2>
+                                <p class="text-[11px] text-slate-500">${system.topics.length} Themen verfügbar</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            ${system.topics.map((topic, idx) => `
+                                <button onclick="selectTopic('${topic.id}')" class="w-full bg-white hover:bg-teal-50/40 active:scale-[0.99] transition-all p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3 text-left">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="w-6 h-6 rounded-lg bg-teal-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                                            ${idx + 1}
+                                        </span>
+                                        <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">${topic.title}</span>
+                                    </div>
+                                    <i class="ph-bold ph-caret-right text-teal-700 text-lg shrink-0"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Level 3: Detailed 9-Subtopic View
+            const topic = system.topics.find(t => t.id === selectedTopicId);
+            if (!topic) return '';
+
+            const sections = [
+                { key: 'definition', label: '1. Definition', icon: 'ph-book-open', color: 'text-teal-700 bg-teal-50' },
+                { key: 'formen_ursachen', label: '2. Formen und Ursachen', icon: 'ph-git-branch', color: 'text-blue-700 bg-blue-50' },
+                { key: 'symptome', label: '3. Symptome', icon: 'ph-warning-circle', color: 'text-amber-700 bg-amber-50' },
+                { key: 'risikofaktoren', label: '4. Risikofaktoren', icon: 'ph-shield-warning', color: 'text-orange-700 bg-orange-50' },
+                { key: 'diagnostik', label: '5. Diagnostik', icon: 'ph-magnifying-glass', color: 'text-indigo-700 bg-indigo-50' },
+                { key: 'therapie', label: '6. Therapie', icon: 'ph-pill', color: 'text-purple-700 bg-purple-50' },
+                { key: 'pflegemaßnahmen', label: '7. Pflegemaßnahmen', icon: 'ph-hand-heart', color: 'text-emerald-700 bg-emerald-50' },
+                { key: 'präv', label: '8. Prävention', icon: 'ph-shield-check', color: 'text-cyan-700 bg-cyan-50' },
+                { key: 'merksatz', label: '9. Merksätze für die Pflege', icon: 'ph-star', color: 'text-rose-700 bg-rose-50' }
+            ];
+
+            const formatText = (txt) => txt.replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900 font-bold">$1</strong>');
+
+            return `
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <button onclick="selectTopic(null)" class="text-xs font-extrabold text-teal-700 flex items-center gap-1.5 bg-teal-50 border border-teal-200 px-3 py-2 rounded-xl">
+                            <i class="ph-bold ph-arrow-left"></i> Zurück zu ${system.name}
+                        </button>
+                        <div class="flex gap-1.5">
+                            <button onclick="toggleAllSubtopics(true)" class="text-[10px] font-bold bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg text-slate-700">Alle öffnen</button>
+                            <button onclick="toggleAllSubtopics(false)" class="text-[10px] font-bold bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg text-slate-700">Schließen</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded ${system.color}">${system.name}</span>
+                        <h2 class="font-extrabold text-sm sm:text-base text-slate-900 mt-1.5 leading-snug">${topic.title}</h2>
+                    </div>
+
+                    <div class="space-y-2">
+                        ${sections.map((sec, idx) => `
+                            <details ${idx === 0 || idx === 2 || idx === 6 || idx === 8 ? 'open' : ''} class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden group">
+                                <summary class="list-none cursor-pointer p-3.5 flex items-center justify-between gap-2 select-none">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-lg ${sec.color} flex items-center justify-center shrink-0">
+                                            <i class="ph-bold ${sec.icon} text-sm"></i>
+                                        </span>
+                                        <span class="font-extrabold text-xs text-slate-900">${sec.label}</span>
+                                    </div>
+                                    <i class="ph-bold ph-caret-down text-slate-400 group-open:rotate-180 transition-transform"></i>
+                                </summary>
+                                <div class="px-3.5 pb-3.5 pt-1 border-t border-slate-100 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
+                                    ${formatText(topic.subtopics[sec.key] || '')}
+                                </div>
+                            </details>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 2. PFLEGE CARE & PROPHYLAXEN DATA
+        // =========================================================================
+        const pflegeCareData = [
+            {
+                id: "prophylaxen",
+                title: "Prophylaxen (DNQP Expertenstandards)",
+                icon: "ph-shield-check",
+                items: [
+                    {
+                        id: "dekubitus",
+                        name: "Dekubitusprophylaxe (DNQP)",
+                        hygiene: "Händedesinfektion vor/nach Hautinspektion; Haut trocken und sauber halten (kein Einreiben mit Franzbranntwein oder Melkfett!).",
+                        durchfuehrung: "• **Risikoeinschätzung:** Initiales Screening + strukturierte Skala (Braden- / Norton-Skala).\n• **Druckentlastung:** 30°-Seitenlagerung (abwechselnd links/rechts), Mikrolagerung, Fersenfreilagerung (Cave: Spitzfuß!).\n• **Hilfsmittel:** Weichlagerungs- oder Wechseldruckmatratze nach Risiko.\n• **Ernährung:** Eiweiß- und vitaminreiche Kost, ausreichende Flüssigkeit.",
+                        prueferfrage: "Warum ist die 30°-Seitenlagerung besser als die 90°-Seitenlagerung?\n-> Bei 90° lastet das gesamte Gewicht auf dem Trochanter major (hohes Dekubitusrisiko!). Bei 30° wird der Druck auf die gut gepolsterte Gesäßmuskulatur verteilt."
+                    },
+                    {
+                        id: "thrombose",
+                        name: "Thromboseprophylaxe (AWMF)",
+                        hygiene: "Händedesinfektion; Haut vor Anziehen der MTPS inspizieren und eincremen (einziehen lassen!).",
+                        durchfuehrung: "• **Basismaßnahmen:** Frühmobilisation, Ausstreichen/Aktivierung der Muskel-Venen-Pumpe (Fußwippe, Zehenkrallen, Radfahren im Bett), ausreichende Flüssigkeitszufuhr.\n• **Physikalisch:** Medizinische Thromboseprophylaxestrümpfe (MTPS) – morgens im Liegen vor dem Aufstehen anziehen, faltenfreier Sitz, Zehenöffnung kontrollieren (pDMS!).\n• **Medikamentös:** Niedermolekulares Heparin (NMH) s.c. nach ärztlicher Anordnung.",
+                        prueferfrage: "Wann sind MTPS kontraindiziert?\n-> Bei fortgeschrittener pAVK (Stadium III/IV), dekompensierter Herzinsuffizienz, septischer Phlebitis und ausgeprägten Beinödemen/Dermatosen."
+                    },
+                    {
+                        id: "pneumonie",
+                        name: "Pneumonieprophylaxe",
+                        hygiene: "Händedesinfektion; Atemtrainer (Voldyne) patientenbezogen reinigen und trocken lagern.",
+                        durchfuehrung: "• **Belüftung fördern:** Oberkörperhochlagerung, Frühmobilisation, Atemstimulierende Einreibung (ASE), Kontaktatmung, Atemtrainer (Voldyne – langsam und tief einatmen!).\n• **Lagerung:** VATI-Lagerungen (V-, A-, T-, I-Lagerung zur gezielten Belüftung einzelner Lungenareale).\n• **Sekretolyse:** Ausreichend trinken, Inhalation (NaCl 0,9 %), Huffing (abhusten statt trockenem Reizhusten).",
+                        prueferfrage: "Warum ist eine gute Schmerztherapie nach Bauch-/Thorax-OP Teil der Pneumonieprophylaxe?\n-> Schmerzen führen zur Schonatmung und flachen Atmung (Minderbelüftung der basalen Lungenabschnitte -> Atelektasen -> Pneumonie)."
+                    },
+                    {
+                        id: "sturz",
+                        name: "Sturzprophylaxe (DNQP)",
+                        hygiene: "Händedesinfektion; rutschfeste Reinigung der Böden beachten.",
+                        durchfuehrung: "• **Umgebung:** Stolperfallen entfernen, gute Beleuchtung, Bett nach Pflege ganz nach unten fahren, Bremsen feststellen, Rufanlage in Reichweite!\n• **Hilfsmittel:** Geschlossene, rutschfeste Schuhe (keine offenen Schlappen!), Brille/Hörgerät anlegen, Rollator/Gehstützen auf richtige Höhe einstellen.\n• **Kreislauf:** Langsam über die Bettkante mobilisieren (Orthostaseprophylaxe!).",
+                        prueferfrage: "Warum sind Bettgitter keine geeignete Sturzprophylaxe?\n-> Bettgitter sind eine Freiheitsentziehende Maßnahme (FEM, richterliche Genehmigung nötig!) und erhöhen das Risiko schwerer Stürze, wenn verwirrte Patienten darüber klettern."
+                    },
+                    {
+                        id: "aspiration",
+                        name: "Aspirationsprophylaxe",
+                        hygiene: "Händedesinfektion; gründliche Mund- und Prothesenpflege vor und nach den Mahlzeiten.",
+                        durchfuehrung: "• **Position:** Aufrechtes Sitzen (90°) während des Essens und mindestens 20–30 Minuten danach.\n• **Kostanpassung:** Flüssigkeiten nach Anordnung andicken, keine Mischkonsistenzen (z. B. klare Suppe mit Einlage!), kleine Bissen, Zeit lassen, nicht während des Schluckens ansprechen.",
+                        prueferfrage: "Woran erkennst du eine ‚stille Aspiration‘ bei Dysphagie?\n-> Belegte/gurgelnde Stimme (‚wet voice‘), Räuspern, verzögertes Husten oder unklare Temperaturanstiege nach dem Essen."
+                    }
+                ]
+            },
+            {
+                id: "grundpflege",
+                title: "Grundpflege, Mobilisation & Lagerung",
+                icon: "ph-user-check",
+                items: [
+                    {
+                        id: "ganzkoerperwaschung",
+                        name: "Ganzkörperwaschung (belebend vs. beruhigend)",
+                        hygiene: "Händedesinfektion, Intimsphäre wahren (Tür schließen, Paravent, nur gewaschene Körperregion aufdecken), Waschwasser wechseln vor Intimpflege, Einmalhandschuhe bei Intimpflege.",
+                        durchfuehrung: "• **Belebend (bei Müdigkeit/Antriebslosigkeit):** Kühleres Wasser, gegen die Haarwuchsrichtung (von distal nach proximal) waschen und abtrocknen.\n• **Beruhigend (bei Unruhe/Demenz/Fieber):** Warmes Wasser, in Haarwuchsrichtung (von proximal nach distal) mit ruhigen, flächigen Streichungen waschen.\n• **Ressourcen:** Gesicht, Hände und Oberkörper vom Patienten selbst waschen lassen, wenn möglich.",
+                        prueferfrage: "Worauf achtest du während der Ganzkörperwaschung im Rahmen der Krankenbeobachtung?\n-> Hautzustand (Rötungen/Dekubitus, Trockenheit, Intertrigo, Ödeme, Hämatome), Beweglichkeit, Schmerzäußerungen und Belastbarkeit."
+                    },
+                    {
+                        id: "lagerungen",
+                        name: "Therapeutische Lagerungen (Überblick)",
+                        hygiene: "Händedesinfektion; saubere Lagerungsmaterialien verwenden.",
+                        durchfuehrung: "• **Oberkörperhochlagerung / Herzbettlagerung:** Bei Dyspnoe, Herzinsuffizienz, Pneumonie (Entlastung des kleinen Kreislaufs, erleichterte Zwerchfellatmung).\n• **Kutschersitz:** Bei akutem Asthmaanfall / COPD-Dyspnoe (Einsatz der Atemhilfsmuskulatur).\n• **30°-Seitenlagerung:** Dekubitusprophylaxe.\n• **Tieflagerung der Beine:** Bei pAVK (arterielle Durchblutung fördern).\n• **Hochlagerung der Beine:** Bei CVI / TVT (venösen Rückfluss fördern).",
+                        prueferfrage: "Warum ist die 135°-Bauchlage bei schwerem Lungenversagen (ARDS) wirksam?\n-> Verbesserung des Ventilations-Perfusions-Verhältnisses der dorsalen Lungenabschnitte und Sekretmobilisation."
+                    }
+                ]
+            },
+            {
+                id: "medikamente_injektion",
+                title: "Medikamente, Injektionen & Katheter",
+                icon: "ph-syringe",
+                items: [
+                    {
+                        id: "sc_injektion",
+                        name: "Subkutane Injektion (Heparin & Insulin)",
+                        hygiene: "Händedesinfektion, Einmalhandschuhe, Hautdesinfektion (Einwirkzeit 15–30 Sek. abwarten!), Kanüle sofort ohne Recapping in den durchstichsicheren Abwurfbehälter!",
+                        durchfuehrung: "• **6-R-Regel** prüfen.\n• **Injektionsorte:** Bauchdecke (2–3 cm Abstand zum Bauchnabel) oder Außenseite Oberschenkel; Spritzstellenrotation!\n• **Technik:** Hautfalte bilden, im 45°- oder 90°-Winkel (je nach Nadellänge) zügig einstechen, NICHT aspirieren, langsam injizieren, Hautfalte erst nach Herausziehen lösen (bei Insulin 10 Sek. warten).",
+                        prueferfrage: "Warum darf bei der subkutanen Injektion von Heparin oder Insulin NICHT aspiriert werden?\n-> Durch das Aspirieren entstehen Mikrotraumen im Unterhautfettgewebe (Hämatombildung unter Heparin!), zudem ist die Gefahr einer intravasalen Fehllage im Subkutangewebe minimal."
+                    },
+                    {
+                        id: "dk_pflege",
+                        name: "Blasenverweilkatheter (DK) – Pflege & Hygiene (KRINKO)",
+                        hygiene: "Händedesinfektion vor/nach jeder Manipulation, Einmalhandschuhe, tägliche Reinigung des Meatus urethrae mit Wasser und milder Seife (keine routinemäßigen Desinfektionsmittel!).",
+                        durchfuehrung: "• Geschlossenes Harnableitungssystem niemals diskonnektieren.\n• Auffangbeutel immer unter Blasenniveau befestigen (kein Urinrückfluss!), ohne Bodenkontakt.\n• Urin beobachten (Menge, Farbe, Geruch, Beimengungen) und tägliche Indikationsprüfung.",
+                        prueferfrage: "Wie entnimmst du steril Urin aus einem geschlossenen Kathetersystem?\n-> Niemals aus dem Auffangbeutel! Sondern über die dafür vorgesehene Punktionsstelle am Katheterschlauch nach Sprüh-Wisch-Desinfektion."
+                    },
+                    {
+                        id: "verbandwechsel",
+                        name: "Aseptischer vs. Septischer Verbandwechsel",
+                        hygiene: "Händedesinfektion, Flächendesinfektion des Verbandwagens, Non-Touch-Technik (sterile Pinzette oder sterile Handschuhe).",
+                        durchfuehrung: "• **Aseptische Wunde (z. B. frische OP-Naht):** Reinigung von INNEN nach AUßEN (von sauber nach unrein).\n• **Septische / infizierte Wunde:** Reinigung von AUßEN nach INNEN (damit keine Keime in die Umgebung verschleppt werden!).\n• Bei mehreren Wunden: Immer zuerst die aseptische, danach die septische Wunde versorgen!",
+                        prueferfrage: "Nenne die 5 klassischen Entzündungszeichen einer Wundinfektion.\n-> Rubor (Rötung), Calor (Überwärmung), Tumor (Schwellung), Dolor (Schmerz), Functio laesa (Funktionseinschränkung)."
+                    }
+                ]
+            }
+        ];
+
+        function selectPflegeCategory(catId) {
+            selectedPflegeCategoryId = catId;
+            selectedPflegeItemId = null;
+            renderCurrentModule('pflegecare');
+        }
+
+        function renderPflegeCare() {
+            if (!selectedPflegeCategoryId) {
+                return `
+                    <div class="space-y-3">
+                        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3.5 text-xs text-teal-950">
+                            <p class="font-extrabold flex items-center gap-1.5 mb-1">
+                                <i class="ph-fill ph-hand-heart text-base text-teal-700"></i> Pflege Care & Prophylaxen (DNQP / KRINKO)
+                            </p>
+                            <p class="text-[11px] leading-relaxed">
+                                Praxiswissen für die praktische Kenntnisprüfung inklusive Hygiene, Durchführung und typischen Prüferfragen.
+                            </p>
+                        </div>
+
+                        ${pflegeCareData.map(cat => `
+                            <button onclick="selectPflegeCategory('${cat.id}')" class="w-full bg-white hover:bg-teal-50/40 active:scale-[0.99] transition-all p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3 text-left">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                                        <i class="ph-fill ${cat.icon} text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-extrabold text-xs sm:text-sm text-slate-900">${cat.title}</h3>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">${cat.items.length} Pflegestandards</p>
+                                    </div>
+                                </div>
+                                <i class="ph-bold ph-caret-right text-teal-700 text-lg"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            const cat = pflegeCareData.find(c => c.id === selectedPflegeCategoryId);
+            if (!cat) return '';
+
+            const formatText = (txt) => txt.replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900 font-bold">$1</strong>');
+
+            return `
+                <div class="space-y-3">
+                    <button onclick="selectPflegeCategory(null)" class="text-xs font-extrabold text-teal-700 flex items-center gap-1.5 bg-teal-50 border border-teal-200 px-3 py-2 rounded-xl">
+                        <i class="ph-bold ph-arrow-left"></i> Alle Pflege-Bereiche
+                    </button>
+
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                        <h2 class="font-extrabold text-sm text-slate-900">${cat.title}</h2>
+                    </div>
+
+                    ${cat.items.map(item => `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+                            <h3 class="font-extrabold text-xs sm:text-sm text-teal-800">${item.name}</h3>
+                            <div class="bg-blue-50/70 border border-blue-200/80 p-2.5 rounded-xl text-[11px] text-blue-950">
+                                <span class="font-extrabold">Hygiene & Vorbereitung:</span> ${item.hygiene}
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200/80 p-3 rounded-xl text-xs text-slate-700 whitespace-pre-line leading-relaxed">
+                                ${formatText(item.durchfuehrung)}
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-xl text-[11px] text-amber-950 whitespace-pre-line leading-relaxed">
+                                <span class="font-extrabold">Prüferfrage & Antwort:</span>\n${item.prueferfrage}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 3. FALLBEISPIELE DATA (Prüfungssimulation Frage & Antwort)
+        // =========================================================================
+        const fallbeispieleData = [
+            {
+                id: "fall_hi",
+                system: "Cardiovascular",
+                title: "Fall 1: Dekompensierte Herzinsuffizienz",
+                scenario: "Herr Weber (78 Jahre) hat eine bekannte Linksherzinsuffizienz (NYHA III). Im Frühdienst klagt er über zunehmende Luftnot beim Liegen (Orthopnoe). Auf der Waage zeigt sich eine Gewichtszunahme von 2,2 kg innerhalb von 2 Tagen. Beide Unterschenkel weisen eindrückbare Ödeme auf.",
+                qa: [
+                    {
+                        q: "1. Wie interpretieren Sie die Gewichtszunahme von 2,2 kg in 2 Tagen?",
+                        a: "Es handelt sich um eine akute kardiale Dekompensation mit Wassereinlagerung (Ödeme, drohendes Lungenödem). Eine Gewichtszunahme > 1 kg/Tag oder > 2 kg in 3 Tagen ist ein klares Warnzeichen."
+                    },
+                    {
+                        q: "2. Welche Sofortmaßnahmen leiten Sie pflegerisch ein?",
+                        a: "1. Oberkörperhochlagerung / Herzbettlagerung (Entlastung des Lungenkreislaufs).\n2. Vitalzeichen messen (RR, Puls, SpO₂, Atemfrequenz).\n3. Arzt informieren (ISBAR) wegen Anpassung der Diuretika (z. B. Torasemid/Furosemid).\n4. Strenge Flüssigkeitsbilanzierung und Hautpflege der ödematösen Beine."
+                    }
+                ]
+            },
+            {
+                id: "fall_copd",
+                system: "Respiratory",
+                title: "Fall 2: Akute COPD-Exazerbation (AECOPD)",
+                scenario: "Frau Klein (69 Jahre, langjährige Raucherin, COPD Gold III) ist sehr unruhig, sitzt vorgebeugt auf der Bettkante und stützt sich mit den Armen ab. Sie hat ein verlängertes Ausatemgeräusch (Giemen) und eine SpO₂ von 85 %.",
+                qa: [
+                    {
+                        q: "1. Wie heißt die Sitzposition, die Frau Klein einnimmt, und warum hilft sie?",
+                        a: "Das ist der Kutschersitz. Durch das Aufstützen der Arme wird der Schultergürtel fixiert, sodass die Atemhilfsmuskulatur optimal arbeiten kann."
+                    },
+                    {
+                        q: "2. Welchen Ziel-SpO₂-Wert streben Sie bei der Sauerstoffgabe an und warum?",
+                        a: "Ziel-SpO₂ ist 88–92 %. Bei chronischer Hyperkapnie steuert der Sauerstoffmangel den Atemantrieb; eine zu hohe O₂-Gabe kann den Atemantrieb hemmen und zu einer lebensbedrohlichen CO₂-Narkose führen."
+                    }
+                ]
+            },
+            {
+                id: "fall_apoplex",
+                system: "Nervous",
+                title: "Fall 3: Akuter Schlaganfall (Apoplex) auf Station",
+                scenario: "Beim Frühstück bemerken Sie, dass Herr Demir (72 Jahre) plötzlich undeutlich spricht, sein rechter Mundwinkel hängt und er die Kaffeetasse mit der rechten Hand fallen lässt. Er möchte einen Schluck Wasser trinken.",
+                qa: [
+                    {
+                        q: "1. Dürfen Sie Herrn Demir das Wasser zu trinken geben?",
+                        a: "NEIN! Sofortige Nahrungs- und Flüssigkeitskarenz (nüchtern lassen), da bei einem akuten Schlaganfall höchste Aspirationsgefahr durch eine mögliche Dysphagie besteht."
+                    },
+                    {
+                        q: "2. Welche Schritte leiten Sie nach dem BE-FAST-Check sofort ein?",
+                        a: "Sofort Notfallalarm / Arzt nach ISBAR informieren (Uhrzeit des Symptombeginns exakt notieren für Thrombolyse-Zeitfenster < 4,5 h!), Vitalzeichen inkl. Blutzucker messen (Hypoglykämie ausschließen!), Oberkörper 30° hochlagern, Patient nicht alleine lassen."
+                    }
+                ]
+            },
+            {
+                id: "fall_diabetes",
+                system: "Endocrine",
+                title: "Fall 4: Hypoglykämie bei Diabetes mellitus Typ 1",
+                scenario: "Herr Braun (54 Jahre, Typ-1-Diabetiker) hat morgens sein Normalinsulin gespritzt, aber wegen Übelkeit sein Frühstück nicht gegessen. Um 10:30 Uhr finden Sie ihn kaltschweißig, zitternd und verwirrt im Bett vor. Der BZ beträgt 42 mg/dl.",
+                qa: [
+                    {
+                        q: "1. Wie gehen Sie vor, solange Herr Braun noch schlucken kann?",
+                        a: "Sofort 10–20 g schnelle Kohlenhydrate verabreichen (z. B. 3–4 Plättchen Traubenzucker oder 150–200 ml Fruchtsaft). Nach 15 Minuten BZ-Kontrolle; anschließend langsame Kohlenhydrate (z. B. eine Scheibe Brot) geben, um erneuten BZ-Abfall zu verhindern."
+                    },
+                    {
+                        q: "2. Was wäre zu tun, wenn Herr Braun bewusstlos wäre?",
+                        a: "Nichts einflößen (Aspirationsgefahr!). Stabile Seitenlage, Notarzt/Arzt rufen, Glukose 40 % i.v. (durch Arzt) oder Glukagon i.m./nasal vorbereiten."
+                    }
+                ]
+            }
+        ];
+
+        function filterFallbeispiele(sysName) {
+            selectedFallFilter = sysName;
+            renderCurrentModule('fallbeispiele');
+        }
+
+        function renderFallbeispiele() {
+            const systems = ['ALL', 'Cardiovascular', 'Respiratory', 'Nervous', 'Endocrine'];
+            const filtered = selectedFallFilter === 'ALL'
+                ? fallbeispieleData
+                : fallbeispieleData.filter(f => f.system === selectedFallFilter);
+
+            return `
+                <div class="space-y-3.5">
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950">
+                        <p class="font-extrabold flex items-center gap-1.5 mb-1">
+                            <i class="ph-fill ph-clipboard-text text-base text-amber-700"></i> Fallbeispiele (Mündliche & Praktische Prüfung)
+                        </p>
+                        <p class="text-[11px] leading-relaxed">
+                            Lies die Fallsituation und prüfe dein Wissen anhand der Prüfungsfragen. Tippe auf eine Frage, um die Musterlösung aufzuklappen.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-1.5 overflow-x-auto pb-1">
+                        ${systems.map(s => {
+                            const active = selectedFallFilter === s;
+                            return `
+                                <button onclick="filterFallbeispiele('${s}')" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition-all ${active ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-600 border-slate-200'}">
+                                    ${s === 'ALL' ? `Alle (${fallbeispieleData.length})` : s}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    ${filtered.map(fall => `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-800">${fall.system}</span>
+                            </div>
+                            <h3 class="font-extrabold text-sm text-slate-900">${fall.title}</h3>
+                            <p class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200/80">${fall.scenario}</p>
+
+                            <div class="space-y-2">
+                                ${fall.qa.map(item => `
+                                    <details class="bg-emerald-50/50 border border-emerald-200/80 rounded-xl overflow-hidden group">
+                                        <summary class="list-none cursor-pointer p-3 text-xs font-extrabold text-slate-900 flex items-center justify-between gap-2">
+                                            <span>${item.q}</span>
+                                            <i class="ph-bold ph-caret-down text-emerald-700 group-open:rotate-180 transition-transform shrink-0"></i>
+                                        </summary>
+                                        <div class="px-3 pb-3 pt-1 border-t border-emerald-200/60 text-xs text-emerald-950 whitespace-pre-line leading-relaxed">
+                                            ${item.a}
+                                        </div>
+                                    </details>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 4. REDEMITTEL & FLASHCARDS DATA
+        // =========================================================================
+        const redemittelData = [
+            {
+                id: "patient",
+                badge: "Patientengespräch",
+                badgeColor: "bg-teal-100 text-teal-800",
+                category: "1. Patientengespräch, Intimsphäre & Ressourcen",
+                phrases: [
+                    { label: "Begrüßung & Vorstellung", text: "Guten Morgen Herr/Frau [Name], mein Name ist [Name], ich bin heute im Rahmen meiner Prüfung für Ihre Pflege zuständig. Wie geht es Ihnen heute Morgen?" },
+                    { label: "Intimsphäre & Einverständnis", text: "Ich schließe jetzt die Tür und ziehe den Sichtschutz zu, damit Ihre Intimsphäre gewahrt bleibt. Sind Sie damit einverstanden, wenn wir jetzt mit der Körperpflege beginnen?" },
+                    { label: "Ressourcen fördern", text: "Was können Sie heute schon selbst übernehmen? Ich reiche Ihnen gerne den Waschlappen für das Gesicht und den Oberkörper an." }
+                ]
+            },
+            {
+                id: "praesentation",
+                badge: "Präsentation",
+                badgeColor: "bg-blue-100 text-blue-800",
+                category: "2. Fallvorstellung & Pflegeplanung (Prüfer)",
+                phrases: [
+                    { label: "Einstieg Fallvorstellung", text: "Ich möchte Ihnen heute Herrn/Frau [Name], [Alter] Jahre alt, vorstellen. Er/Sie wurde am [Datum] mit der Diagnose [Diagnose] stationär aufgenommen." },
+                    { label: "Pflegeproblem (PESR) nennen", text: "Im Bereich ‚Sich bewegen können‘ besteht ein erhöhtes Dekubitusrisiko aufgrund der eingeschränkten Mobilität, gekennzeichnet durch einen Braden-Score von 12 Punkten. Als Ressource ist der Patient jedoch voll orientiert und kooperativ." },
+                    { label: "SMART-Ziel formulieren", text: "Mein Pflegeziel ist, dass die Haut des Patienten während des gesamten stationären Aufenthalts intakt und frei von Druckgeschwüren bleibt." }
+                ]
+            },
+            {
+                id: "begruendung",
+                badge: "Fachgespräch",
+                badgeColor: "bg-indigo-100 text-indigo-800",
+                category: "3. Fachliche Begründung & Reflexion",
+                phrases: [
+                    { label: "Hygiene begründen", text: "Ich führe jetzt eine hygienische Händedesinfektion nach den 5 Indikationen der WHO durch, um eine Keimübertragung auf den Patienten zu verhindern." },
+                    { label: "Reflexionsgespräch (Stärken & Verbesserung)", text: "Insgesamt bin ich mit dem Ablauf zufrieden, da ich die Intimsphäre und die Ressourcen des Patienten gut berücksichtigen konnte. Beim nächsten Mal würde ich mir das Abwurfbehältnis noch näher ans Bett stellen, um Laufwege zu sparen." }
+                ]
+            },
+            {
+                id: "isbar_notfall",
+                badge: "ISBAR Notfall",
+                badgeColor: "bg-rose-100 text-rose-800",
+                category: "4. Arztgespräch & Notfallmeldung (ISBAR)",
+                phrases: [
+                    { label: "ISBAR Notfallmeldung", text: "Guten Tag Dr. [Name], hier spricht [Name] von Station [Nr.] (I). Ich rufe wegen Herrn [Name], Zimmer [Nr.], an – er klagt seit 10 Minuten über akute Luftnot und Brustschmerzen (S). Er hat eine bekannte KHK (B). Aktuell beträgt der RR 165/95 mmHg, Puls 112/Min., SpO₂ 87 % (A). Ich habe den Oberkörper hochgelagert und O₂ vorbereitet – bitte kommen Sie sofort zur Visite (R)." }
+                ]
+            }
+        ];
+
+        function filterRedemittel(groupId) {
+            selectedRedemittelFilter = groupId;
+            renderCurrentModule('redemittel');
+        }
+
+        const flashcardsData = [
+            {
+                q: "Welche 3 Vorbehaltsaufgaben gehören nach § 4 PflBG exklusiv den Pflegefachpersonen?",
+                a: "1. Erhebung und Feststellung des individuellen Pflegebedarfs (Pflegeanamnese & Pflegediagnostik).\n2. Organisation, Gestaltung und Steuerung des Pflegeprozesses.\n3. Analyse, Evaluation, Sicherung und Entwicklung der Qualität der Pflege."
+            },
+            {
+                q: "Nenne die 5 Indikationen der hygienischen Händedesinfektion (WHO).",
+                a: "1. VOR Patientenkontakt\n2. VOR einer aseptischen Tätigkeit\n3. NACH Kontakt mit potenziell infektiösen Materialien\n4. NACH Patientenkontakt\n5. NACH Kontakt mit der unmittelbaren Patientenumgebung."
+            },
+            {
+                q: "Was besagt die 6-R-Regel bei der Medikamentengabe?",
+                a: "1. Richtiger Patient\n2. Richtiges Medikament\n3. Richtige Dosierung / Konzentration\n4. Richtige Applikationsform\n5. Richtiger Zeitpunkt\n6. Richtige Dokumentation."
+            },
+            {
+                q: "Wie lautet der Ziel-SpO₂-Wert bei einem Patienten mit COPD und warum?",
+                a: "Ziel-SpO₂: 88–92 %.\nBegründung: Bei chronischer Hyperkapnie steuert der Sauerstoffmangel den Atemantrieb. Eine unkontrollierte hohe O₂-Gabe kann den Atemantrieb hemmen und eine CO₂-Narkose auslösen."
+            },
+            {
+                q: "Welche 3 luxationsgefährdenden Bewegungen müssen nach einer Hüft-TEP vermieden werden?",
+                a: "1. Hüftbeugung (Flexion) über 90° (kein tiefes Sitzen).\n2. Adduktion / Überkreuzen der Beine.\n3. Extreme Außen- oder Innenrotation des operierten Beines."
+            },
+            {
+                q: "Nenne die 3 Kriterien des qSOFA-Scores zur Früherkennung einer Sepsis.",
+                a: "1. Atemfrequenz ≥ 22/Min.\n2. Veränderter Bewusstseinszustand (Verwirrtheit / Somnolenz)\n3. Systolischer Blutdruck ≤ 100 mmHg.\n(Ab ≥ 2 Punkten besteht ein hohes Sepsisrisiko!)"
+            },
+            {
+                q: "Wie wird ein aseptischer vs. ein septischer Verbandwechsel gereinigt?",
+                a: "• Aseptische Wunde: Von INNEN nach AUßEN (von sauber nach unrein).\n• Septische Wunde: Von AUßEN nach INNEN (damit keine Keime in die Umgebung verschleppt werden)."
+            },
+            {
+                q: "Welche 3 Komplikationen überwachst du besonders nach einer Schilddrüsen-OP (Thyreoidektomie)?",
+                a: "1. Nachblutung (Halsumfang & Verband prüfen -> Erstickungsgefahr!).\n2. Rekurrensparese (Stimme/Heiserkeit prüfen).\n3. Hypokalzämie durch Nebenschilddrüsen-Schädigung (Kribbeln um Mund/Hände -> Tetanie)."
+            },
+            {
+                q: "Wie ist das Reanimationsverhältnis bei Erwachsenen nach aktuellen ERC-Leitlinien?",
+                a: "30 Thoraxkompressionen : 2 Beatmungen.\nDruckfrequenz: 100–120/Min., Drucktiefe: 5–6 cm (Mitte des Brustkorbs)."
+            },
+            {
+                q: "Was bedeutet das PESR-Schema in der Pflegeplanung?",
+                a: "P = Pflegeproblem\nE = Etiology (Ursache / Einflussfaktoren)\nS = Symptome / Kennzeichen\nR = Ressourcen des Patienten."
+            }
+        ];
+
+        // =========================================================================
+        // 5. PFLEGEPROZESS, MODELLE & AKRONYME DATA
+        // =========================================================================
+        const pflegeAkronymeData = [
+            {
+                id: "pflegeprozess",
+                category: "Pflegeprozess",
+                badge: "Pflegeprozess (6 Schritte)",
+                badgeColor: "bg-indigo-100 text-indigo-800",
+                title: "Der 6-Schritte-Pflegeprozess nach Fiechter & Meier",
+                subtitle: "Gesetzliche Vorbehaltsaufgabe nach § 4 PflBG – Grundlage jeder Pflegeplanung",
+                items: [
+                    { code: "1", term: "Informationssammlung (Pflegeanamnese)", desc: "Erfassung von Stammdaten, Biografie, Gewohnheiten, medizinischen Diagnosen, Ressourcen und Defiziten (z. B. strukturiert nach den 13 ABEDL von Monika Krohwinkel)." },
+                    { code: "2", term: "Erkennen von Problemen und Ressourcen", desc: "Identifikation aktueller, potenzieller und verdeckter Pflegeprobleme (formuliert nach dem PESR-Schema) sowie Erfassung der Fähigkeiten/Ressourcen des Patienten." },
+                    { code: "3", term: "Festlegen der Pflegeziele", desc: "Formulierung überprüfbarer Nah- und Fernziele gemeinsam mit dem Patienten nach den SMART-Kriterien." },
+                    { code: "4", term: "Planung der Pflegemaßnahmen", desc: "Auswahl konkreter, fachlich begründeter Interventionen (Wer macht was, wann, wie oft, womit?) unter Einbeziehung von Expertenstandards (DNQP)." },
+                    { code: "5", term: "Durchführung der Pflege", desc: "Fachgerechte, hygienische, ressourcenorientierte Umsetzung der geplanten Maßnahmen und lückenlose Dokumentation im Pflegebericht." },
+                    { code: "6", term: "Beurteilung der Wirkung (Evaluation)", desc: "Überprüfung der Zielerreichung im Vergleich Ist-Zustand vs. Soll-Zustand; bei Nichterreichen Anpassung der Pflegeplanung (Regelkreis!)." }
+                ],
+                example: "Prüfungswissen: Der Pflegeprozess ist ein dynamischer Regelkreis und gehört nach § 4 PflBG zu den exklusiven Vorbehaltsaufgaben von Pflegefachpersonen!",
+                merksatz: "Ohne Informationssammlung keine Diagnose – ohne SMART-Ziel keine messbare Evaluation!"
+            },
+            {
+                id: "abedl",
+                category: "Pflegemodelle",
+                badge: "13 ABEDL (Krohwinkel)",
+                badgeColor: "bg-teal-100 text-teal-800",
+                title: "Die 13 ABEDL nach Monika Krohwinkel",
+                subtitle: "Aktivitäten, Beziehungen und existenzielle Erfahrungen des Lebens",
+                items: [
+                    { code: "1", term: "Kommunizieren können", desc: "Sprache, Hören, Sehen, Mimik, Gestik, Orientierung, Einsatz von Hilfsmitteln (Brille, Hörgerät)." },
+                    { code: "2", term: "Sich bewegen können", desc: "Mobilität im Bett, Transfer, Gehen, Sturzrisiko, Kontrakturen- und Dekubitusrisiko." },
+                    { code: "3", term: "Vitale Funktionen des Lebens aufrechterhalten", desc: "Atmung, Herz-Kreislauf (Puls, Blutdruck), Körpertemperatur, Blutzucker, Schmerz." },
+                    { code: "4", term: "Sich pflegen können", desc: "Körperpflege, Hautzustand, Mund-/Zahnpflege, Haare, Nägel, Intimpflege." },
+                    { code: "5", term: "Essen und trinken können", desc: "Ernährungszustand (BMI), Flüssigkeitsbilanz, Schluckfähigkeit (Aspirationsrisiko), Diäten." },
+                    { code: "6", term: "Ausscheiden können", desc: "Urin- und Stuhlausscheidung, Kontinenz/Inkontinenz, Katheter, Stoma, Obstipationsrisiko." },
+                    { code: "7", term: "Sich kleiden können", desc: "Auswahl und An-/Ausziehen der Kleidung, Temperaturangepasstheit, Schuhwerk." },
+                    { code: "8", term: "Ruhen, schlafen und sich entspannen können", desc: "Schlafgewohnheiten, Schlafstörungen, Tag-Nacht-Rhythmus, Schmerz- oder Luftnotbedingte Störungen." },
+                    { code: "9", term: "Sich beschäftigen, lernen und sich entwickeln können", desc: "Tagesstruktur, Hobbys, kognitive Fähigkeiten, Bereitschaft zur Patientenschulung." },
+                    { code: "10", term: "Die eigene Sexualität leben können", desc: "Geschlechtsidentität, Intimsphäre, Schamgefühl, Partnerschaft, körperliche Veränderungen." },
+                    { code: "11", term: "Für eine sichere und fördernde Umgebung sorgen können", desc: "Sturzprophylaxe im Zimmer, Orientierungshilfen, Infektionsschutz/Hygiene, Hilfsmittel." },
+                    { code: "12", term: "Soziale Bereiche des Lebens sichern und Beziehungen gestalten", desc: "Familie, Angehörige, soziale Kontakte, Wohnsituation, Entlassungsmanagement." },
+                    { code: "13", term: "Mit existenziellen Erfahrungen des Lebens umgehen können", desc: "Angst, Schmerz, chronische Krankheit, Verlust der Selbstständigkeit, Sterben, Glaube/Kultur." }
+                ],
+                example: "Unterschied zu ATL (Juchli): Monika Krohwinkel ergänzte die 12 ATL um Punkt 12 (Soziale Bereiche sichern) und Punkt 13 (Existenzielle Erfahrungen des Lebens) und rückte Beziehungen & Ressourcen in den Mittelpunkt.",
+                merksatz: "In der Pflegeplanung ordnest du die gesammelten Informationen strukturiert nach den 13 ABEDL!"
+            },
+            {
+                id: "pesr",
+                category: "Pflegediagnostik",
+                badge: "PESR-Schema",
+                badgeColor: "bg-blue-100 text-blue-800",
+                title: "PESR-Schema (Pflegediagnose / Pflegeproblem formulieren)",
+                subtitle: "Strukturierte Formulierung von Pflegeproblemen und Ressourcen in der Pflegeplanung",
+                items: [
+                    { code: "P", term: "Problem (Pflegeproblem / Pflegediagnose)", desc: "Was ist das konkrete aktuelle oder potenzielle Pflegeproblem des Patienten? (z. B. ‚Beeinträchtigte körperliche Mobilität‘ oder ‚Erhöhtes Dekubitusrisiko‘)." },
+                    { code: "E", term: "Etiology / Einflussfaktoren (Ursache)", desc: "Warum besteht dieses Problem? Verbunden mit ‚aufgrund von / bedingt durch ...‘ (z. B. ‚aufgrund einer postoperativen Schmerzsymptomatik nach Hüft-TEP‘)." },
+                    { code: "S", term: "Symptome / Kennzeichen", desc: "Woran zeigt sich das Problem konkret beim Patienten? Verbunden mit ‚gekennzeichnet durch ...‘ (z. B. ‚gekennzeichnet durch Unsicherheit beim Aufstehen und Schmerzangabe NRS 6/10‘)." },
+                    { code: "R", term: "Ressourcen (Fähigkeiten & Unterstützung)", desc: "Was kann der Patient noch selbst und welche Unterstützung hat er? (z. B. ‚Patient ist voll orientiert, kooperativ und verfügt über kräftige Armmuskulatur‘)." }
+                ],
+                example: "Vollständiges Beispiel: ‚Erhöhtes Dekubitusrisiko (P) aufgrund von Immobilität nach Apoplex (E), gekennzeichnet durch fehlende selbstständige Lagewechsel im Bett und Braden-Score 11 Punkte (S). Ressource: Patient ist wach, kooperativ und kann sich mit dem gesunden Arm am Bettgalgen festhalten (R).‘",
+                merksatz: "Formel für die Prüfung: Problem (P) + bedingt durch Ursache (E) + gekennzeichnet durch Symptome (S) + Ressource (R)!"
+            },
+            {
+                id: "smart",
+                category: "Pflegeziele",
+                badge: "SMART-Regel",
+                badgeColor: "bg-emerald-100 text-emerald-800",
+                title: "SMART-Kriterien für Pflegeziele",
+                subtitle: "So formulierst du überprüfbare Pflegeziele in der praktischen Kenntnisprüfung",
+                items: [
+                    { code: "S", term: "Spezifisch (Konkret & eindeutig)", desc: "Das Ziel ist genau auf den Patienten und das Pflegeproblem zugeschnitten (keine allgemeinen Floskeln!)." },
+                    { code: "M", term: "Messbar (Überprüfbar)", desc: "Anhand klarer Kriterien (z. B. Gehstrecke in Metern, NRS-Wert, Trinkmenge in ml, intakte Haut) objektiv kontrollierbar." },
+                    { code: "A", term: "Akzeptiert / Attraktiv (Mit dem Patienten abgestimmt)", desc: "Der Patient ist mit dem Ziel einverstanden und motiviert mitzuarbeiten." },
+                    { code: "R", term: "Realistisch (Erreichbar)", desc: "Das Ziel passt zu den körperlichen/kognitiven Ressourcen und dem Krankheitsbild des Patienten." },
+                    { code: "T", term: "Terminiert (Zeitlich festgelegt)", desc: "Es gibt einen klaren Zeitpunkt für die Evaluation (z. B. ‚bis zum 3. postoperativen Tag‘ oder ‚während des gesamten stationären Aufenthalts‘)." }
+                ],
+                example: "Schlecht: ‚Patient soll wieder laufen.‘\nSMART-Ziel: ‚Der Patient geht bis zum 3. postoperativen Tag (T) unter Anleitung mit dem Gehwagen (R/A) sicher und schmerzarm (NRS ≤ 3) 20 Meter auf dem Stationsflur (S/M).‘",
+                merksatz: "Ein Pflegeziel wird immer aus Sicht des Patienten formuliert (‚Der Patient kann / hat / behält ...‘) – nicht was die Pflegekraft tut!"
+            },
+            {
+                id: "isbar",
+                category: "Kommunikation",
+                badge: "ISBAR-Schema",
+                badgeColor: "bg-rose-100 text-rose-800",
+                title: "ISBAR-Schema (Strukturierte Übergabe & Notfallmeldung)",
+                subtitle: "Standardisierte Kommunikation zwischen Pflege und ärztlichem Dienst",
+                items: [
+                    { code: "I", term: "Identification (Identifikation)", desc: "Eigener Name, Funktion, Station + Name, Alter und Zimmernummer des Patienten." },
+                    { code: "S", term: "Situation (Aktuelle Situation)", desc: "Warum rufe ich an? Was ist das akute Problem oder die Veränderung?" },
+                    { code: "B", term: "Background (Hintergrund)", desc: "Aufnahmediagnose, relevante Vorerkrankungen, durchgeführte OPs/Medikation." },
+                    { code: "A", term: "Assessment (Einschätzung / Vitalzeichen)", desc: "Aktuelle Vitalwerte (RR, Puls, SpO₂, AF, Temp., BZ, Bewusstsein/GCS) und klinische Beobachtung." },
+                    { code: "R", term: "Recommendation (Empfehlung / Bitte)", desc: "Bereits eingeleitete Sofortmaßnahmen und konkrete Bitte an den Arzt (z. B. sofortige Visite, Anordnung)." }
+                ],
+                example: "Nutze ISBAR bei jedem Notfalltelefonat in der Prüfung (z. B. Brustschmerz, Hypoglykämie, akute Dyspnoe) – Prüfer achten gezielt auf diese Struktur!",
+                merksatz: "Mit ISBAR vergisst du im Notfall keine wichtigen Vitalwerte und wirkst hochprofessionell."
+            },
+            {
+                id: "abcde",
+                category: "Notfall & Assessment",
+                badge: "ABCDE-Schema",
+                badgeColor: "bg-red-100 text-red-800",
+                title: "ABCDE-Schema (Strukturierte Notfallbeurteilung)",
+                subtitle: "‚Treat first what kills first‘ – Prioritätenorientiertes Vorgehen bei kritischen Patienten",
+                items: [
+                    { code: "A", term: "Airway (Atemwege)", desc: "Sind die Atemwege frei oder verlegt (Zunge, Erbrochenes, Sekret, Schwellung/Stridor)? -> Kopf überstrecken, Absaugen, Esmarch-Handgriff." },
+                    { code: "B", term: "Breathing (Belüftung / Atmung)", desc: "Atemfrequenz (12–16/Min.), Atemtiefe, SpO₂, Zyanose, Atemgeräusche -> Oberkörper hoch, O₂-Gabe nach Anordnung." },
+                    { code: "C", term: "Circulation (Kreislauf)", desc: "Puls (Frequenz, Rhythmus, Stärke), Blutdruck, Rekapillarisierungszeit (< 2 Sek.), Hautfarbe/Kaltschweißigkeit, Blutungen -> pVK, Volumengabe." },
+                    { code: "D", term: "Disability (Neurologie / Defizit)", desc: "Bewusstsein (AVPU / GCS), Pupillenreaktion (isokor/lichtreagibel), Blutzucker messen (‚Don't ever forget glucose!‘), FAST-Check." },
+                    { code: "E", term: "Exposure / Environment (Entkleiden / Wärmeerhalt)", desc: "Körperliche Inspektion (Exanthem, Ödeme, Wunden, Drainagen), Körpertemperatur messen und vor Auskühlung schützen." }
+                ],
+                example: "Bei jeder akuten Verschlechterung eines Patienten arbeitest du von A nach E: Erst Atemwege & Atmung sichern, dann Kreislauf, dann Neurologie/BZ!",
+                merksatz: "Treat first what kills first! Und bei ‚D‘ niemals den Blutzucker (BZ) vergessen!"
+            },
+            {
+                id: "sechs_r",
+                category: "Medikamente",
+                badge: "6-R-Regel",
+                badgeColor: "bg-purple-100 text-purple-800",
+                title: "Die 6-R-Regel (sowie 10-R-Erweiterung) bei Medikamenten",
+                subtitle: "Sicherheit beim Richten und Verabreichen von Arzneimitteln",
+                items: [
+                    { code: "1", term: "Richtiger Patient", desc: "Name und Geburtsdatum aktiv abgleichen (Patientenarmband / Kurve / direkt nachfragen)." },
+                    { code: "2", term: "Richtiges Medikament", desc: "Wirkstoff/Handelsname mit der schriftlichen ärztlichen Anordnung abgleichen (Verfallsdatum & Unversehrtheit prüfen!)." },
+                    { code: "3", term: "Richtige Dosierung / Konzentration", desc: "Milligramm, Einheiten (IE), Tropfenanzahl oder Infusionsgeschwindigkeit exakt prüfen." },
+                    { code: "4", term: "Richtige Applikationsform", desc: "Oral (p.o.), subkutan (s.c.), intravenös (i.v.), inhalativ, transdermal, rektal." },
+                    { code: "5", term: "Richtiger Zeitpunkt / Anwendungsdauer", desc: "Nüchtern (z. B. L-Thyroxin, Bisphosphonate), vor/zu/nach dem Essen, Spritz-Ess-Abstand." },
+                    { code: "6", term: "Richtige Dokumentation", desc: "Abzeichnen der Gabe direkt nach Verabreichung sowie Dokumentation der Wirkung / Nebenwirkungen." }
+                ],
+                example: "In modernen Kliniken spricht man oft auch von der 10-R-Regel (ergänzt um: Richtige Aufklärung des Patienten, Recht auf Verweigerung, Richtige Lagerung, Richtige Entsorgung).",
+                merksatz: "Medikamente werden niemals ‚auf Zuruf‘ gegeben – es gilt immer die schriftliche ärztliche Anordnung!"
+            },
+            {
+                id: "sampler_befast",
+                category: "Notfall & Anamnese",
+                badge: "SAMPLER & BE-FAST",
+                badgeColor: "bg-amber-100 text-amber-800",
+                title: "Weitere wichtige Prüfungs-Akronyme (SAMPLER, BE-FAST, NRS/BESD)",
+                subtitle: "Kompakte Merkhilfen für Notfallanamnese, Schlaganfall und Schmerz",
+                items: [
+                    { code: "SAMPLER", term: "Notfallanamnese", desc: "S = Symptome | A = Allergien | M = Medikamente | P = Patientengeschichte (Vorerkrankungen) | L = Letzte Mahlzeit/Ausscheidung | E = Ereignis (Auslöser) | R = Risikofaktoren." },
+                    { code: "BE-FAST", term: "Schlaganfall-Schnelltest (Apoplex)", desc: "B = Balance (Gleichgewicht/Schwindel) | E = Eyes (Sehstörung) | F = Face (hängender Mundwinkel) | A = Arms (Armschwäche) | S = Speech (Sprachstörung) | T = Time (Sofort Notfall / Stroke Unit!)." },
+                    { code: "NRS / BESD", term: "Schmerzeinschätzung (DNQP)", desc: "NRS = Numerische Rating-Skala (0 = kein Schmerz bis 10 = stärkster Schmerz) für kommunikative Patienten | BESD = Beurteilung von Schmerzen bei Demenz (Atmung, negative Lautäußerung, Gesichtsausdruck, Körpersprache, Trost)." },
+                    { code: "SOAP", term: "Strukturierter Pflegebericht", desc: "S = Subjektive Äußerung des Patienten | O = Objektive Beobachtung / Messwerte | A = Analyse / Einschätzung | P = Planung / durchgeführte Maßnahme." }
+                ],
+                example: "Wenn ein Patient an Demenz leidet und seine Schmerzen nicht auf der NRS-Skala (0–10) angeben kann, wendest du das Fremdeinschätzungsinstrument BESD an!",
+                merksatz: "NRS für orientierte Patienten (Selbsteinschätzung) – BESD bei schwerer Demenz (Fremdeinschätzung)!"
+            }
+        ];
+
+        function filterAkronyme(catName) {
+            selectedAkronymFilter = catName;
+            renderCurrentModule('akronyme');
+        }
+
+        function renderAkronyme() {
+            const categories = ['ALL', 'Pflegeprozess', 'Pflegemodelle', 'Pflegediagnostik', 'Pflegeziele', 'Kommunikation', 'Notfall & Assessment', 'Medikamente', 'Notfall & Anamnese'];
+            const filtered = selectedAkronymFilter === 'ALL'
+                ? pflegeAkronymeData
+                : pflegeAkronymeData.filter(a => a.category === selectedAkronymFilter);
+
+            return `
+                <div class="space-y-3.5">
+                    <!-- Intro Banner -->
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3.5 text-xs text-indigo-950">
+                        <p class="font-extrabold flex items-center gap-1.5 mb-1">
+                            <i class="ph-fill ph-list-numbers text-base text-indigo-700"></i> Pflegeprozess, Pflegemodelle & Akronyme
+                        </p>
+                        <p class="text-[11px] text-indigo-900 leading-relaxed">
+                            Unverzichtbares Grundlagenwissen für Pflegeplanung, Übergabe und mündliche Prüfung: <strong>6-Schritte-Pflegeprozess, 13 ABEDL, PESR, SMART, ISBAR, ABCDE, 6-R & BE-FAST</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Filter Pills -->
+                    <div class="flex gap-1.5 overflow-x-auto pb-1">
+                        ${categories.map(cat => {
+                            const active = selectedAkronymFilter === cat;
+                            const label = cat === 'ALL' ? `Alle (${pflegeAkronymeData.length})` : cat;
+                            return `
+                                <button onclick="filterAkronyme('${cat}')" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition-all ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-400'}">
+                                    ${label}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Cards -->
+                    ${filtered.map(block => `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${block.badgeColor}">
+                                    ${block.badge}
+                                </span>
+                                <span class="text-[10px] font-semibold text-slate-400">${block.category}</span>
+                            </div>
+
+                            <div>
+                                <h3 class="font-extrabold text-sm text-slate-900 leading-snug">${block.title}</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">${block.subtitle}</p>
+                            </div>
+
+                            <!-- Acronym Letters / Steps Breakdown -->
+                            <div class="space-y-2">
+                                ${block.items.map(it => `
+                                    <div class="bg-slate-50 border border-slate-200/80 p-2.5 rounded-xl flex items-start gap-2.5">
+                                        <span class="min-w-[28px] h-7 px-1.5 rounded-lg bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                            ${it.code}
+                                        </span>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="text-xs font-extrabold text-slate-900 leading-snug">${it.term}</p>
+                                            <p class="text-[11px] text-slate-700 leading-relaxed mt-0.5">${it.desc}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <!-- Practical Example -->
+                            <div class="bg-indigo-50/60 border border-indigo-200/80 p-3 rounded-xl">
+                                <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-800 mb-1">Praxis- & Prüfungsbeispiel</p>
+                                <p class="text-[11px] text-slate-800 whitespace-pre-line leading-relaxed">${block.example}</p>
+                            </div>
+
+                            <!-- Merksatz -->
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-emerald-950 font-medium flex items-start gap-1.5">
+                                <i class="ph-fill ph-star text-emerald-600 text-sm shrink-0 mt-0.5"></i>
+                                <span><strong>Merksatz:</strong> ${block.merksatz}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderRedemittel() {
+            const filteredGroups = selectedRedemittelFilter === 'ALL'
+                ? redemittelData
+                : redemittelData.filter(g => g.id === selectedRedemittelFilter);
+
+            const totalPhrases = filteredGroups.reduce((acc, g) => acc + g.phrases.length, 0);
+
+            return `
+                <div class="space-y-3.5">
+                    <!-- Exam Communication Intro Banner -->
+                    <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3.5 text-xs text-teal-950">
+                        <p class="font-extrabold flex items-center gap-1.5 mb-1">
+                            <i class="ph-fill ph-chats-teardrop text-base text-teal-700"></i> Prüfungssprache für Praxis & Mündliche (${totalPhrases} Sätze)
+                        </p>
+                        <p class="text-[11px] text-teal-900 leading-relaxed">
+                            Sichere Formulierungen für Patientengespräch, Pflegeplanung-Präsentation, Reflexionsgespräch, ISBAR-Notfallmeldung und Prüferfragen. Tippe auf <span class="font-bold">Kopieren</span> zum Üben.
+                        </p>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex gap-1.5 overflow-x-auto pb-1">
+                        <button onclick="filterRedemittel('ALL')" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition-all ${selectedRedemittelFilter === 'ALL' ? 'bg-teal-600 text-white border-teal-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400'}">
+                            Alle (${redemittelData.reduce((a, b) => a + b.phrases.length, 0)})
+                        </button>
+                        ${redemittelData.map(g => {
+                            const active = selectedRedemittelFilter === g.id;
+                            return `
+                                <button onclick="filterRedemittel('${g.id}')" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition-all ${active ? 'bg-teal-600 text-white border-teal-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400'}">
+                                    ${g.badge}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Redemittel Cards -->
+                    ${filteredGroups.map(group => `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-extrabold text-sm text-slate-900 leading-snug">${group.category}</h3>
+                                <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md ${group.badgeColor}">
+                                    ${group.badge}
+                                </span>
+                            </div>
+                            <div class="space-y-2.5">
+                                ${group.phrases.map((item) => `
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80 space-y-1.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-[11px] font-bold text-teal-800">${item.label}</span>
+                                            <button onclick="copyPhrase(this.dataset.phrase)" data-phrase="${item.text.replace(/"/g, '&quot;')}" class="shrink-0 text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-lg hover:bg-teal-100 active:scale-95 transition-all flex items-center gap-1">
+                                                <i class="ph-bold ph-copy"></i> Kopieren
+                                            </button>
+                                        </div>
+                                        <p class="text-xs text-slate-800 italic leading-relaxed">${item.text}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderFlashcards() {
+            const card = flashcardsData[currentCardIndex];
+            return `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
+                        <span>Lernkarte ${currentCardIndex + 1} von ${flashcardsData.length}</span>
+                        <span class="text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200">Kenntnisprüfung Pflege</span>
+                    </div>
+
+                    <!-- Interactive Flip Card -->
+                    <div onclick="flipCard()" class="cursor-pointer select-none bg-white border-2 ${isCardFlipped ? 'border-teal-500 bg-teal-50/30' : 'border-slate-200'} rounded-3xl p-6 min-h-[250px] shadow-sm flex flex-col justify-between transition-all active:scale-[0.99]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md ${isCardFlipped ? 'bg-teal-600 text-white' : 'bg-purple-100 text-purple-800'}">
+                                ${isCardFlipped ? 'Antwort (Musterlösung)' : 'Prüfungsfrage'}
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-400 flex items-center gap-1">
+                                <i class="ph-bold ph-arrows-clockwise"></i> Tippen zum Umdrehen
+                            </span>
+                        </div>
+
+                        <div class="my-4">
+                            ${isCardFlipped
+                                ? `<p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed font-medium">${card.a}</p>`
+                                : `<h3 class="text-base font-extrabold text-slate-900 leading-snug">${card.q}</h3>`
+                            }
+                        </div>
+
+                        <div class="text-center text-[11px] font-bold text-teal-700">
+                            ${isCardFlipped ? 'Zurück zur Frage' : 'Antwort anzeigen'}
+                        </div>
+                    </div>
+
+                    <!-- Card Controls -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="prevCard()" class="py-3 px-4 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50 active:scale-95 transition-all flex items-center justify-center gap-1.5">
+                            <i class="ph-bold ph-caret-left"></i> Vorherige
+                        </button>
+                        <button onclick="nextCard()" class="py-3 px-4 rounded-2xl bg-teal-600 text-white font-bold text-xs hover:bg-teal-700 active:scale-95 transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                            Nächste <i class="ph-bold ph-caret-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            renderCurrentModule('flashcards');
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % flashcardsData.length;
+            isCardFlipped = false;
+            renderCurrentModule('flashcards');
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + flashcardsData.length) % flashcardsData.length;
+            isCardFlipped = false;
+            renderCurrentModule('flashcards');
+        }
+
+        function renderPraktisch() {
+            const steps = [
+                {
+                    step: "Phase 1: Informationssammlung & Pflegeplanung (ca. 30–45 Min.)",
+                    desc: "Übergabe/Patientenakte lesen, Pflegeprobleme, Ressourcen, Pflegeziele (SMART) und geplante Pflegemaßnahmen strukturieren.",
+                    tip: "Begründe jede Maßnahme fachlich (z. B. DNQP-Expertenstandards, Prophylaxen)."
+                },
+                {
+                    step: "Phase 2: Praktische Durchführung am Patienten (ca. 60–120 Min.)",
+                    desc: "Umsetzung der geplanten Grund- und Behandlungspflege (z. B. Körperpflege, Mobilisation, Vitalzeichen, Injektion, Verbandwechsel).",
+                    tip: "Hygiene (5 WHO-Indikationen), Intimsphäre, Patientensicherheit und Kommunikation stehen an oberster Stelle!"
+                },
+                {
+                    step: "Phase 3: Dokumentation & Übergabe",
+                    desc: "Lückenlose, objektive Pflegedokumentation (Vitalwerte, Hautzustand, Ausscheidung, Besonderheiten) und fachgerechte Übergabe.",
+                    tip: "Nur dokumentieren, was tatsächlich beobachtet und durchgeführt wurde."
+                },
+                {
+                    step: "Phase 4: Reflexionsgespräch (ca. 15–20 Min.)",
+                    desc: "Selbstkritische Bewertung der eigenen Pflegehandlung mit den Prüfern (Was lief gut? Was würde ich beim nächsten Mal anders machen?).",
+                    tip: "Eigene kleine Unsicherheiten ehrlich benennen und sofort korrekte fachliche Alternative nennen."
+                }
+            ];
+
+            return `
+                <div class="space-y-3">
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 text-xs text-blue-950">
+                        <p class="font-extrabold flex items-center gap-1.5 mb-1">
+                            <i class="ph-fill ph-first-aid-kit text-base text-blue-700"></i> Ablauf der Praktischen Kenntnisprüfung
+                        </p>
+                        <p class="text-[11px] leading-relaxed">
+                            Geprüft wird die selbstständige, prozessorientierte Pflege von 1–2 Patienten nach § 4 PflBG (Vorbehaltsaufgaben).
+                        </p>
+                    </div>
+                    ${steps.map(s => `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900">${s.step}</h3>
+                            <p class="text-xs text-slate-700 leading-relaxed">${s.desc}</p>
+                            <div class="bg-emerald-50 border border-emerald-200/80 rounded-xl p-2.5 text-[11px] text-emerald-900 font-medium">
+                                <span class="font-extrabold">Prüfer-Tipp:</span> ${s.tip}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderMuendlich() {
+            const topics = [
+                {
+                    q: "Welche Vorbehaltsaufgaben gehören nach § 4 PflBG exklusiv den Pflegefachpersonen?",
+                    a: "1. Erhebung und Feststellung des individuellen Pflegebedarfs (Pflegeanamnese & Pflegediagnostik).\n2. Organisation, Gestaltung und Steuerung des Pflegeprozesses.\n3. Analyse, Evaluation, Sicherung und Entwicklung der Qualität der Pflege."
+                },
+                {
+                    q: "Nenne wichtige DNQP-Expertenstandards in der Pflege.",
+                    a: "Dekubitusprophylaxe, Sturzprophylaxe, Entlassungsmanagement, Schmerzmanagement, Ernährungsmanagement, Förderung der Harnkontinenz, Pflege von Menschen mit chronischen Wunden, Erhaltung und Förderung der Mobilität."
+                },
+                {
+                    q: "Was gilt bei Freiheitsentziehenden Maßnahmen (FEM) wie Bettgittern oder Fixiergurten?",
+                    a: "FEM sind nur als Ultima Ratio zulässig, wenn akute Eigen- oder Fremdgefährdung besteht und mildere Mittel ausgeschöpft sind. Erforderlich sind: ärztliche Anordnung + richterliche Genehmigung (Betreuungsgericht, § 1831 BGB) sowie engmaschige Überwachung und Dokumentation."
+                },
+                {
+                    q: "Wie ist die Mündliche Kenntnisprüfung aufgebaut?",
+                    a: "Sie dauert meist 30–45 Minuten (oft anhand eines Fallbeispiels) und prüft Krankheitslehre, Pflegewissenschaft/Prophylaxen, Hygiene/Pharmakologie sowie Berufs- und Gesetzeskunde (PflBG, Schweigepflicht § 203 StGB, Remonstrationspflicht)."
+                }
+            ];
+
+            return `
+                <div class="space-y-3">
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3.5 text-xs text-indigo-950">
+                        <p class="font-extrabold flex items-center gap-1.5 mb-1">
+                            <i class="ph-fill ph-chats-circle text-base text-indigo-700"></i> Schwerpunkte Mündliche Prüfung
+                        </p>
+                        <p class="text-[11px] leading-relaxed">
+                            Verknüpfe medizinisches Wissen immer direkt mit konkreten Pflegemaßnahmen und rechtlichen Grundlagen.
+                        </p>
+                    </div>
+                    ${topics.map(t => `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900">${t.q}</h3>
+                            <p class="text-xs text-slate-700 whitespace-pre-line leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200/70">${t.a}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderTipps() {
+            const tippsCategories = [
+                {
+                    id: "vorbereitung",
+                    badge: "1. Vorbereitung",
+                    badgeColor: "bg-indigo-100 text-indigo-800",
+                    title: "Strategische Prüfungsvorbereitung (4–6 Wochen vorher)",
+                    subtitle: "Gezielt lernen statt planlos auswendig lernen",
+                    tips: [
+                        {
+                            heading: "80/20-Regel anwenden (Häufigste Krankheitsbilder zuerst)",
+                            detail: "Fokussiere dich zuerst auf die absoluten Klassiker der Kenntnisprüfung: Herzinsuffizienz, KHK/Myokardinfarkt, Hypertonie, TVT/LE, COPD, Pneumonie, Apoplex, Demenz/Delir, Diabetes mellitus, Hüft-TEP, Dekubitus und Niereninsuffizienz.",
+                            trick: "Trick: Lerne zu jeder Krankheit immer den Dreiklang: Leitsymptome → Komplikationen → Konkrete Pflegemaßnahmen."
+                        },
+                        {
+                            heading: "Pflegeplanung aktiv auf Zeit schreiben üben",
+                            detail: "Übe zu Hause, eine Pflegeplanung (nach ABEDL + PESR-Schema + SMART-Zielen) in maximal 30–40 Minuten handschriftlich oder digital zu erstellen.",
+                            trick: "Trick: Lege dir Standard-Formulierungen für die wichtigsten Prophylaxen (Dekubitus, Sturz, Thrombose, Pneumonie, Obstipation) zurecht."
+                        },
+                        {
+                            heading: "Lautes Sprechen & Fachbegriffe trainieren",
+                            detail: "In der Prüfung zählt nicht nur, was du weißt, sondern wie strukturiert du es auf Deutsch begründest. Erkläre dir Pflegemaßnahmen laut vor dem Spiegel (‚Ich desinfiziere mir jetzt die Hände, weil...‘).",
+                            trick: "Trick: Nutze unsere Redemittel-Karten und sprich die Sätze laut nach, bis sie automatisch fließen."
+                        },
+                        {
+                            heading: "Stationsalltag & Hausstandards kennenlernen",
+                            detail: "Wenn du ein Anpassungspraktikum machst: Frage nach den hausinternen Standards (z. B. Verbandwechsel, BZ-Messung, Medikamentenrichten, Notfalltelefonnummer).",
+                            trick: "Trick: Bitte erfahrene Praxisanleiter um mindestens 2 Generalproben unter echten Prüfungsbedingungen."
+                        }
+                    ]
+                },
+                {
+                    id: "praxis",
+                    badge: "2. Praktische Prüfung",
+                    badgeColor: "bg-teal-100 text-teal-800",
+                    title: "Goldene Regeln für die Praktische Prüfung",
+                    subtitle: "So überzeugst du die Prüfer direkt am Patientenbett",
+                    tips: [
+                        {
+                            heading: "Hygiene-Disziplin (Das oberste Gebot!)",
+                            detail: "Händedesinfektion (30 Sek. einreiben, Hände müssen komplett benetzt sein) vor und nach jedem Patientenkontakt, vor aseptischen Tätigkeiten, nach Kontakt mit Körperflüssigkeiten und nach Kontakt mit der Patientenumgebung. Kein Schmuck, keine Uhr, kurze unlackierte Fingernägel!",
+                            trick: "Trick: Wenn dir ein unsteriler Gegenstand herunterfällt – liegen lassen! Niemals während der Pflege aufheben und danach weiterarbeiten."
+                        },
+                        {
+                            heading: "Intimsphäre & Patientenrechte wahren",
+                            detail: "Immer anklopfen und auf ‚Herein‘ warten! Besucher/Mitpatienten freundlich hinausbitten oder Paravent/Vorhang schließen, Fenster schließen, nur die Körperregion aufdecken, die gerade gewaschen/versorgt wird.",
+                            trick: "Trick: Frage den Patienten immer um Erlaubnis (‚Sind Sie damit einverstanden, wenn wir jetzt...?‘) – das zeigt Respekt und Empathie."
+                        },
+                        {
+                            heading: "Ressourcenorientiert & aktivierend pflegen",
+                            detail: "Prüfer wollen sehen, dass du die Selbstständigkeit des Patienten förderst! Waschwasser-Temperatur vom Patienten prüfen lassen, Waschlappen in die Hand geben, zum Mithelfen beim Drehen/Aufsetzen anleiten.",
+                            trick: "Trick: Sage aktiv zu den Prüfern: ‚Herr Müller kann sich Gesicht und Oberkörper selbst waschen, deshalb reiche ich ihm den Waschlappen an.‘"
+                        },
+                        {
+                            heading: "Rückenschonendes & ergonomisches Arbeiten",
+                            detail: "Bett immer auf eigene Arbeitshöhe (Hüfthöhe) hochfahren! Nach der Pflege das Bett unbedingt wieder ganz nach unten fahren (Sturzprophylaxe!).",
+                            trick: "Trick: Das Vergessen des Herunterfahrens des Bettes ist einer der häufigsten Flüchtigkeitsfehler – mache dir daraus eine feste Routine!"
+                        },
+                        {
+                            heading: "6-R-Regel & Medikamentensicherheit",
+                            detail: "Medikamente immer mit der schriftlichen ärztlichen Anordnung abgleichen, Verfallsdatum prüfen, Patienten nach Namen/Geburtsdatum fragen und Einnahme beobachten.",
+                            trick: "Trick: Bei s.c.-Injektionen (Heparin/Insulin): Desinfektion + Einwirkzeit beachten, Hautfalte bilden, 45° oder 90° stechen, NICHT aspirieren, Kanüle direkt in den Abwurfbehälter!"
+                        }
+                    ]
+                },
+                {
+                    id: "ko_kriterien",
+                    badge: "3. K.O.-Kriterien",
+                    badgeColor: "bg-rose-100 text-rose-800",
+                    title: "Gefährliche Pflege & K.O.-Kriterien vermeiden",
+                    subtitle: "Diese Fehler führen sofort zum Nichtbestehen – so verhinderst du sie",
+                    tips: [
+                        {
+                            heading: "Patientengefährdung (Sturz, Verbrühung, Aspiration)",
+                            detail: "Patienten mit Schwindel/Sturzrisiko niemals unbeaufsichtigt auf der Bettkante sitzen oder im Bad stehen lassen. Wassertemperatur immer prüfen. Dysphagie-Patienten niemals im Liegen essen/trinken lassen.",
+                            trick: "Trick: Klingel (Rufanlage) am Ende der Pflege IMMER in Reichweite des Patienten legen und laut erwähnen!"
+                        },
+                        {
+                            heading: "Grobe Hygienefehler bei aseptischen Tätigkeiten",
+                            detail: "Unsteriles Arbeiten beim Blasenkatheter-Legen, Port-Anstechen, endotrachealen Absaugen oder Verbandwechsel (z. B. Berühren der sterilen Wundauflage mit unsterilen Händen).",
+                            trick: "Trick: Bereite deine Arbeitsfläche immer übersichtlich von ‚sauber‘ nach ‚unrein‘ vor und halte den Abwurfbehälter griffbereit."
+                        },
+                        {
+                            heading: "Falsche Medikamentengabe oder Ignorieren von Warnzeichen",
+                            detail: "Gabe von Antihypertensiva bei starker Hypotonie oder Insulin bei Hypoglykämie ohne Rücksprache mit dem Arzt; Ignorieren von akuter Dyspnoe, Brustschmerz oder Bewusstseinsverlust.",
+                            trick: "Trick: Im Zweifel immer zuerst Vitalzeichen messen, Maßnahme pausieren und den Arzt nach ISBAR informieren."
+                        }
+                    ]
+                },
+                {
+                    id: "muendlich_tricks",
+                    badge: "4. Mündliche Tricks",
+                    badgeColor: "bg-purple-100 text-purple-800",
+                    title: "Antwort-Techniken für die Mündliche Prüfung",
+                    subtitle: "So meisterst du auch schwierige Fragen souverän",
+                    tips: [
+                        {
+                            heading: "Die 4-Schritt-Antwortformel (Struktur schlägt Detailwissen)",
+                            detail: "Beantworte jede Krankheitsbild-Frage immer in derselben klaren Reihenfolge: 1. Kurzdefinition → 2. Leitsymptome → 3. Gefährlichste Komplikation → 4. Wichtigste Pflegemaßnahmen & Prophylaxen.",
+                            trick: "Trick: Wenn du diese Struktur nutzt, wirkst du sofort wie eine erfahrene Pflegefachperson – selbst wenn dir ein einzelnes Fachwort fehlt."
+                        },
+                        {
+                            heading: "Zeit gewinnen bei Blackout oder schwierigen Fragen",
+                            detail: "Wenn du eine Frage nicht sofort beantworten kannst, bleibe ruhig und nutze eine Denkpause-Formulierung.",
+                            trick: "Trick: Sage: ‚Vielen Dank für diese wichtige Frage. Ich strukturiere meine Antwort zunächst nach den akuten Pflegemaßnahmen...‘ – das verschafft dir 5 wertvolle Sekunden!"
+                        },
+                        {
+                            heading: "Immer die Brücke zur Pflege & zum Gesetz schlagen",
+                            detail: "Prüfer wollen keine reine Arzt-Antwort! Verbinde jedes Thema mit DNQP-Expertenstandards, Prophylaxen, Patientenedukation (Beratung) oder Recht (§ 4 PflBG, Schweigepflicht, Remonstrationspflicht).",
+                            trick: "Trick: Beende deine Antwort oft mit: ‚Aus pflegerischer Sicht steht dabei die Prävention von Komplikationen sowie die Beratung des Patienten im Vordergrund.‘"
+                        },
+                        {
+                            heading: "Ehrlichkeit im Reflexionsgespräch (Fehler retten!)",
+                            detail: "Hast du in der Praxis eine Kleinigkeit vergessen (z. B. Namensschild oder ein Hilfsmittel nachholen müssen)? Sprich es im Reflexionsgespräch SELBST zuerst an, bevor die Prüfer fragen!",
+                            trick: "Trick: ‚Mir ist aufgefallen, dass ich mir das Abwurfeimerchen vorher näher hätte bereitstellen sollen, um Laufwege zu sparen. Beim nächsten Mal plane ich das direkt ein.‘ – Das bringt Pluspunkte!"
+                        }
+                    ]
+                },
+                {
+                    id: "exam_day",
+                    badge: "5. Prüfungstag",
+                    badgeColor: "bg-amber-100 text-amber-800",
+                    title: "Checkliste & Stressmanagement am Prüfungstag",
+                    subtitle: "Ruhig bleiben, fokussieren und sicher bestehen",
+                    tips: [
+                        {
+                            heading: "Am Abend vorher & morgens vor der Prüfung",
+                            detail: "Kein neues Thema mehr lernen! Dienstkleidung, feste geschlossene Schuhe, Kugelschreiber (dokumentenecht, blau/schwarz), Ausweis/Einladung, Uhr für die Tasche (nicht ans Handgelenk!) und genug Wasser/Snack bereitlegen.",
+                            trick: "Trick: Komme mindestens 20–30 Minuten früher auf Station, um in Ruhe anzukommen und tief durchzuatmen."
+                        },
+                        {
+                            heading: "Körpersprache & Stimme kontrollieren",
+                            detail: "Sprich langsam, deutlich und laut genug für Patient und Prüfer. Halte Blickkontakt mit dem Patienten (nicht ständig zu den Prüfern schauen – die Prüfer sind nur ‚unsichtbare Beobachter‘!).",
+                            trick: "Trick: Konzentriere dich voll auf deinen Patienten – wenn der Patient sich gut aufgehoben fühlt, sind die Prüfer zufrieden."
+                        }
+                    ]
+                }
+            ];
+
+            const filterButtons = [
+                { id: 'ALL', label: 'Alle Strategien' },
+                { id: 'vorbereitung', label: 'Vorbereitung' },
+                { id: 'praxis', label: 'Praxis-Regeln' },
+                { id: 'ko_kriterien', label: 'K.O.-Kriterien' },
+                { id: 'muendlich_tricks', label: 'Mündliche Tricks' },
+                { id: 'exam_day', label: 'Prüfungstag' }
+            ];
+
+            const visibleCategories = selectedTippsFilter === 'ALL'
+                ? tippsCategories
+                : tippsCategories.filter(c => c.id === selectedTippsFilter);
+
+            return `
+                <div class="space-y-3.5">
+                    <!-- Hero Strategy Banner -->
+                    <div class="bg-gradient-to-r from-rose-700 to-amber-600 text-white rounded-2xl p-4 shadow-sm space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-md">
+                                Exam Strategies & Insider-Tricks
+                            </span>
+                            <i class="ph-fill ph-trophy text-xl text-amber-200"></i>
+                        </div>
+                        <h2 class="text-sm font-extrabold leading-snug">
+                            So bestehst du die Kenntnisprüfung sicher beim ersten Versuch
+                        </h2>
+                        <p class="text-[11px] text-rose-50 leading-relaxed">
+                            Bewährte Strategien für Vorbereitung, praktische Durchführung, K.O.-Kriterien-Vermeidung und souveräne Antworten im Fachgespräch.
+                        </p>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex gap-1.5 overflow-x-auto pb-1">
+                        ${filterButtons.map(btn => {
+                            const active = selectedTippsFilter === btn.id;
+                            return `
+                                <button onclick="filterTipps('${btn.id}')" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition-all ${active ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-rose-400'}">
+                                    ${btn.label}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Strategy Sections -->
+                    ${visibleCategories.map(cat => `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${cat.badgeColor}">
+                                    ${cat.badge}
+                                </span>
+                                <span class="text-[10px] font-semibold text-slate-400">${cat.tips.length} Tipps</span>
+                            </div>
+
+                            <div>
+                                <h3 class="font-extrabold text-sm text-slate-900 leading-snug">${cat.title}</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">${cat.subtitle}</p>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                ${cat.tips.map((item, idx) => `
+                                    <div class="bg-slate-50 border border-slate-200/80 p-3 rounded-xl space-y-2">
+                                        <div class="flex items-start gap-2">
+                                            <span class="w-5 h-5 rounded-md bg-rose-600 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                                                ${idx + 1}
+                                            </span>
+                                            <h4 class="text-xs font-extrabold text-slate-900 leading-snug">${item.heading}</h4>
+                                        </div>
+                                        <p class="text-[11px] text-slate-700 leading-relaxed pl-7">${item.detail}</p>
+                                        <div class="ml-7 bg-amber-50 border border-amber-200/90 rounded-lg p-2 text-[11px] text-amber-950 font-medium flex items-start gap-1.5">
+                                            <i class="ph-fill ph-sparkle text-amber-600 text-sm shrink-0 mt-0.5"></i>
+                                            <span>${item.trick}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function filterTipps(catId) {
+            selectedTippsFilter = catId;
+            renderCurrentModule('tipps');
+        }
+
+        function renderBooks() {
+            const refs = [
+                {
+                    cat: "Standard-Lehrbücher Pflege (Deutschland)",
+                    items: [
+                        "Pflege Heute (Elsevier / Urban & Fischer) – Standardwerk für generalistische Pflegeausbildung & Kenntnisprüfung",
+                        "I care Pflege (Thieme Verlag) – Kompakt, strukturiert mit Fallbeispielen und Praxistipps",
+                        "Mensch Körper Krankheit (Elsevier) – Anatomie, Physiologie und Krankheitslehre"
+                    ]
+                },
+                {
+                    cat: "Offizielle Leitlinien & Expertenstandards",
+                    items: [
+                        "DNQP – Deutsches Netzwerk für Qualitätsentwicklung in der Pflege (Expertenstandards)",
+                        "AWMF – Arbeitsgemeinschaft der Wissenschaftlichen Medizinischen Fachgesellschaften (Leitlinien)",
+                        "RKI / KRINKO – Robert Koch-Institut (Hygienemaßnahmen, Isolation & Infektionsprävention)",
+                        "Bundesministerium der Justiz – Pflegeberufegesetz (PflBG) & PflAPrV"
+                    ]
+                }
+            ];
+
+            return `
+                <div class="space-y-3">
+                    ${refs.map(r => `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+                            <h3 class="font-extrabold text-xs sm:text-sm text-cyan-800">${r.cat}</h3>
+                            <ul class="space-y-2">
+                                ${r.items.map(item => `
+                                    <li class="text-xs text-slate-700 leading-relaxed flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+                                        <i class="ph-fill ph-book-open-text text-cyan-600 text-base shrink-0 mt-0.5"></i>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function copyPhrase(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Satz in Zwischenablage kopiert!');
+            } catch (err) {
+                showToast('Kopieren fehlgeschlagen');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-msg');
+            if (!box || !msg) return;
+            msg.textContent = message;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2200);
+        }
+
+        function goHome() {
+            currentModule = null;
+            selectedSystemId = null;
+            selectedTopicId = null;
+            selectedPflegeCategoryId = null;
+            selectedPflegeItemId = null;
+
+            document.getElementById('home-view').classList.remove('hidden');
+            document.getElementById('module-view').classList.add('hidden');
+            document.getElementById('back-btn').classList.add('hidden');
+            document.getElementById('header-avatar').classList.remove('hidden');
+            document.getElementById('header-title').textContent = 'Exam Preparation for Kenntnisprüfung';
+            document.getElementById('header-subtitle').textContent = 'Pflegefachfrau / Pflegefachmann (PflBG)';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openModule(mod) {
+            currentModule = mod;
+            if (mod !== 'theory') {
+                selectedSystemId = null;
+                selectedTopicId = null;
+            }
+            if (mod !== 'pflegecare') {
+                selectedPflegeCategoryId = null;
+                selectedPflegeItemId = null;
+            }
+
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('module-view').classList.remove('hidden');
+            document.getElementById('back-btn').classList.remove('hidden');
+            document.getElementById('header-avatar').classList.add('hidden');
+
+            renderCurrentModule(mod);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCurrentModule(mod) {
+            const container = document.getElementById('module-view');
+            const titleEl = document.getElementById('header-title');
+            const subEl = document.getElementById('header-subtitle');
+
+            const meta = {
+                theory: { title: 'Theory Clinical Topics', sub: 'Organsysteme & Krankheitslehre (9 Schritte)' },
+                praktisch: { title: 'Praktische Prüfung', sub: 'Ablauf, Pflegeprozess & Bewertungskriterien' },
+                muendlich: { title: 'Mündliche Prüfung', sub: 'Fachgespräch, Recht & Expertenstandards' },
+                fallbeispiele: { title: 'Fallbeispiele', sub: 'Prüfungssimulation mit Musterlösungen' },
+                redemittel: { title: 'Redemittel', sub: 'Sichere Kommunikation in Praxis & Prüfung' },
+                flashcards: { title: 'Flash Cards', sub: 'Wichtige Prüfungsfragen zum Umdrehen' },
+                tipps: { title: 'Prüfungstipps', sub: 'Erfolgsstrategien für die Kenntnisprüfung' },
+                books: { title: 'Books & References', sub: 'Fachbücher, DNQP & AWMF-Leitlinien' },
+                pflegecare: { title: 'Pflege Care & Prophylaxen', sub: 'Pflegemaßnahmen & Standards (DNQP)' },
+                akronyme: { title: 'Pflegeprozess & Akronyme', sub: 'ABEDL, PESR, SMART, ISBAR, ABCDE & 6-R' }
+            };
+
+            if (meta[mod]) {
+                titleEl.textContent = meta[mod].title;
+                subEl.textContent = meta[mod].sub;
+            }
+
+            if (mod === 'theory' && typeof renderTheory === 'function') {
+                container.innerHTML = renderTheory();
+            } else if (mod === 'pflegecare' && typeof renderPflegeCare === 'function') {
+                container.innerHTML = renderPflegeCare();
+            } else if (mod === 'akronyme') {
+                container.innerHTML = renderAkronyme();
+            } else if (mod === 'fallbeispiele') {
+                container.innerHTML = renderFallbeispiele();
+            } else if (mod === 'redemittel') {
+                container.innerHTML = renderRedemittel();
+            } else if (mod === 'flashcards') {
+                container.innerHTML = renderFlashcards();
+            } else if (mod === 'praktisch') {
+                container.innerHTML = renderPraktisch();
+            } else if (mod === 'muendlich') {
+                container.innerHTML = renderMuendlich();
+            } else if (mod === 'tipps') {
+                container.innerHTML = renderTipps();
+            } else if (mod === 'books') {
+                container.innerHTML = renderBooks();
+            }
+        }
+
+        // Initialize Home View on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            goHome();
+        });
+
+        // PWA Service Worker Registration (Offline-Unterstützung)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('Service Worker erfolgreich registriert.'))
+                    .catch((err) => console.warn('Service Worker Registrierung übersprungen:', err));
+            });
+        }
+
+        // PWA Install Prompt Handling (Android / Chrome / Desktop)
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) banner.classList.remove('hidden');
+        });
+
+        async function triggerPwaInstall() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showToast('App wird auf dem Startbildschirm installiert!');
+            }
+            deferredInstallPrompt = null;
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        window.addEventListener('appinstalled', () => {
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) banner.classList.add('hidden');
+            deferredInstallPrompt = null;
+        });
+    </script>
+</body>
+</html>
